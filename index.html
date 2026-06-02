@@ -3,46 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AgroGuide Inteligente — Sistema de orientação personalizada para cultivo sustentável. Recomendações baseadas em região, solo e cultura." />
+  <meta name="description" content="AgroGuide Inteligente — Orientação personalizada para cultivo sustentável. Recomendações por região, solo e cultura. Projeto Agrinho 2026." />
   <title>AgroGuide Inteligente — Cultive com Consciência</title>
 
-  <!-- Google Fonts: Lora (display) + DM Sans (corpo) -->
+  <!-- Fontes do Google: Playfair Display pra títulos + Nunito pro corpo do texto -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css" />
 </head>
+
 <body>
 
   <!-- ============================================================
-       CABEÇALHO / NAVEGAÇÃO PRINCIPAL
+       HEADER — fixo no topo, fica opaco ao rolar
        ============================================================ -->
   <header class="header" id="header">
-    <nav class="nav container">
+    <nav class="nav container" aria-label="Navegação principal">
 
-      <!-- Logo -->
-      <a href="#inicio" class="nav__logo">
-        <span class="nav__logo-icon" aria-hidden="true">🌿</span>
-        <span class="nav__logo-text">AgroGuide</span>
+      <!-- Logo com link pra home -->
+      <a href="#inicio" class="nav__logo" aria-label="AgroGuide Inteligente — ir para o início">
+        <span class="nav__logo-icone" aria-hidden="true">🌿</span>
+        <span class="nav__logo-nome">AgroGuide</span>
       </a>
 
-      <!-- Links de navegação (desktop) -->
+      <!-- Links de navegação — escondidos em mobile, aparece pelo JS -->
       <ul class="nav__links" id="navLinks" role="list">
-        <li><a href="#inicio"    class="nav__link">Início</a></li>
-        <li><a href="#sobre"     class="nav__link">Sobre</a></li>
+        <li><a href="#inicio"     class="nav__link">Início</a></li>
+        <li><a href="#sobre"      class="nav__link">Sobre</a></li>
         <li><a href="#assistente" class="nav__link">Assistente</a></li>
-        <li><a href="#tecnicas"  class="nav__link">Técnicas</a></li>
+        <li><a href="#tecnicas"   class="nav__link">Técnicas</a></li>
       </ul>
 
-      <!-- Controles do header -->
-      <div class="nav__controls">
-        <button class="theme-toggle" id="themeToggle" aria-label="Alternar entre tema escuro e claro">
-          <span class="theme-toggle__icon" id="themeIcon" aria-hidden="true">🌙</span>
+      <!-- Botões de controle do header -->
+      <div class="nav__controles">
+        <!-- Alterna entre tema escuro e claro -->
+        <button class="btn-tema" id="btnTema" aria-label="Alternar para tema claro">
+          <span id="icone-tema" aria-hidden="true">🌙</span>
         </button>
 
-        <!-- Botão hambúrguer (mobile) -->
-        <button class="nav__mobile-btn" id="mobileMenuBtn" aria-label="Abrir menu" aria-expanded="false">
+        <!-- Botão hambúrguer só aparece em mobile -->
+        <button
+          class="nav__mobile-btn"
+          id="btnMobile"
+          aria-label="Abrir menu de navegação"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
           <span></span>
           <span></span>
           <span></span>
@@ -53,121 +61,125 @@
   </header>
 
 
-  <main>
+  <main id="conteudo-principal">
 
     <!-- ============================================================
-         SEÇÃO HERO — Tela inicial de impacto
+         HERO — primeira coisa que o usuário vê
          ============================================================ -->
-    <section class="hero" id="inicio">
-      <div class="hero__bg-pattern" aria-hidden="true"></div>
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
 
-      <div class="container hero__content">
+      <!-- Padrão de fundo decorativo (só visual, sem semântica) -->
+      <div class="hero__fundo-grade" aria-hidden="true"></div>
+      <div class="hero__fundo-brilho" aria-hidden="true"></div>
 
-        <div class="hero__badge" aria-label="Tema do projeto">
-          🌱 Agricultura Sustentável do Futuro
+      <div class="container hero__conteudo">
+
+        <!-- Tag de tema do concurso -->
+        <div class="hero__tag" role="note">
+          🌱 Agro forte, futuro sustentável
         </div>
 
-        <h1 class="hero__title">
-          Plante com <em>Inteligência</em>,<br />
-          Colha com <span class="hero__title-highlight">Consciência</span>
+        <!-- Título principal — h1 só aparece uma vez por página -->
+        <h1 class="hero__titulo" id="hero-titulo">
+          Plante com <em>inteligência</em>,<br />
+          colha com <span class="hero__destaque">consciência</span>
         </h1>
 
-        <p class="hero__subtitle">
-          Receba orientações personalizadas de plantio baseadas na sua região,
-          tipo de solo e cultura desejada. Sustentável do começo ao fim.
+        <p class="hero__subtitulo">
+          Informe sua região, o tipo de solo e a cultura que deseja plantar.
+          O sistema gera recomendações sustentáveis personalizadas pra você.
         </p>
 
-        <div class="hero__actions">
-          <a href="#assistente" class="btn btn--primary">
-            <span>Usar o Assistente</span>
-            <span class="btn__icon" aria-hidden="true">→</span>
+        <!-- CTAs do hero -->
+        <div class="hero__acoes">
+          <a href="#assistente" class="btn btn--primario">
+            <span>Usar o assistente</span>
+            <span class="btn__seta" aria-hidden="true">→</span>
           </a>
-          <a href="#sobre" class="btn btn--secondary">Saiba Mais</a>
+          <a href="#sobre" class="btn btn--secundario">Saiba mais</a>
         </div>
 
-        <!-- Mini estatísticas do sistema -->
-        <div class="hero__stats" aria-label="Estatísticas do sistema">
+        <!-- Números rápidos do sistema -->
+        <div class="hero__stats" aria-label="O que o sistema oferece">
           <div class="hero__stat">
-            <span class="hero__stat-number" aria-label="7 culturas disponíveis">7</span>
+            <span class="hero__stat-num" aria-label="7 culturas">7</span>
             <span class="hero__stat-label">Culturas</span>
           </div>
           <div class="hero__stat">
-            <span class="hero__stat-number" aria-label="5 regiões cobertas">5</span>
+            <span class="hero__stat-num" aria-label="5 regiões">5</span>
             <span class="hero__stat-label">Regiões</span>
           </div>
           <div class="hero__stat">
-            <span class="hero__stat-number" aria-label="5 tipos de solo">5</span>
-            <span class="hero__stat-label">Tipos de Solo</span>
+            <span class="hero__stat-num" aria-label="5 tipos de solo">5</span>
+            <span class="hero__stat-label">Tipos de solo</span>
           </div>
         </div>
 
       </div>
 
-      <!-- Indicador de scroll -->
-      <div class="hero__scroll-indicator" aria-hidden="true">
-        <span>Role para baixo</span>
-        <div class="hero__scroll-arrow">↓</div>
+      <!-- Indicador de scroll — oculto em mobile via CSS -->
+      <div class="hero__scroll" aria-hidden="true">
+        <span>role para ver mais</span>
+        <div class="hero__seta-baixo">↓</div>
       </div>
     </section>
 
 
     <!-- ============================================================
-         SEÇÃO SOBRE — Educação sobre agricultura sustentável
+         SOBRE — explica por que agricultura sustentável importa
          ============================================================ -->
-    <section class="about" id="sobre" aria-labelledby="about-title">
+    <section class="sobre" id="sobre" aria-labelledby="sobre-titulo">
       <div class="container">
 
-        <div class="section-header">
-          <span class="section-tag">Fundamentos</span>
-          <h2 class="section-title" id="about-title">Por que Agricultura Sustentável?</h2>
-          <p class="section-subtitle">
-            Entenda os pilares que sustentam uma produção consciente e duradoura para as próximas gerações.
+        <div class="secao-cabecalho">
+          <span class="secao-tag">Fundamentos</span>
+          <h2 class="secao-titulo" id="sobre-titulo">Por que agricultura sustentável?</h2>
+          <p class="secao-subtitulo">
+            O equilíbrio entre produção e meio ambiente não é opção — é a única forma de garantir
+            que o campo continue produtivo pras próximas gerações.
           </p>
         </div>
 
-        <div class="about__grid">
+        <div class="sobre__grade">
 
-          <article class="about__card">
-            <div class="about__card-icon" aria-hidden="true">🌍</div>
-            <h3 class="about__card-title">O que é Agricultura Sustentável</h3>
-            <p class="about__card-text">
-              É um modelo de produção que equilibra a necessidade de gerar alimentos com o
-              respeito profundo ao meio ambiente. Em vez de esgotar os recursos naturais,
-              busca mantê-los vivos para as gerações futuras — usando técnicas que respeitam
-              o solo, a água e a biodiversidade local.
+          <article class="sobre__card" tabindex="0">
+            <span class="sobre__card-icone" aria-hidden="true">🌍</span>
+            <h3 class="sobre__card-titulo">O que é agricultura sustentável</h3>
+            <p class="sobre__card-texto">
+              É um jeito de produzir alimentos que respeita os limites da natureza. Em vez de
+              esgotar o solo e a água, as técnicas sustentáveis mantêm esses recursos vivos.
+              Biodiversidade, equilíbrio hídrico e saúde do solo andam juntos com a produtividade.
             </p>
           </article>
 
-          <article class="about__card">
-            <div class="about__card-icon" aria-hidden="true">🔬</div>
-            <h3 class="about__card-title">A Importância do Solo Vivo</h3>
-            <p class="about__card-text">
-              O solo não é apenas terra — é um ecossistema complexo cheio de vida microscópica.
-              Fungos, bactérias e minhocas trabalham juntos para nutrir as plantas naturalmente.
-              Quando degradamos esse sistema com químicos excessivos ou erosão, perdemos uma
-              riqueza invisível e essencial para toda a cadeia alimentar.
+          <article class="sobre__card" tabindex="0">
+            <span class="sobre__card-icone" aria-hidden="true">🔬</span>
+            <h3 class="sobre__card-titulo">A importância do solo vivo</h3>
+            <p class="sobre__card-texto">
+              Solo não é só terra — é um ecossistema inteiro com fungos, bactérias e minhocas
+              trabalhando junto pra nutrir as plantas de forma natural. Quando a gente degrada esse
+              sistema com agroquímicos em excesso ou erosão, perde uma riqueza que leva décadas pra
+              se recuperar.
             </p>
           </article>
 
-          <article class="about__card">
-            <div class="about__card-icon" aria-hidden="true">💧</div>
-            <h3 class="about__card-title">A Crise da Água</h3>
-            <p class="about__card-text">
-              A agricultura convencional consome cerca de 70% da água doce disponível no planeta.
-              Ao adotarmos irrigação eficiente e captação de água da chuva, é possível produzir
-              mais com muito menos — um passo vital num mundo onde as mudanças climáticas tornam
-              a água cada vez mais escassa e imprevisível.
+          <article class="sobre__card" tabindex="0">
+            <span class="sobre__card-icone" aria-hidden="true">💧</span>
+            <h3 class="sobre__card-titulo">A crise da água no campo</h3>
+            <p class="sobre__card-texto">
+              A agricultura consome cerca de 70% da água doce disponível no planeta. Com irrigação
+              eficiente e captação de chuva, dá pra produzir muito mais com muito menos — e isso
+              vai ser essencial num mundo onde a seca está ficando cada vez mais frequente.
             </p>
           </article>
 
-          <article class="about__card">
-            <div class="about__card-icon" aria-hidden="true">🌾</div>
-            <h3 class="about__card-title">Produtividade com Respeito</h3>
-            <p class="about__card-text">
-              Sustentável não significa produzir menos. Fazendas que adotam práticas agroecológicas
-              frequentemente alcançam produtividade igual ou superior às convencionais no longo prazo —
-              e com custos menores. Cuidar da natureza e ser eficiente não são opostos; são parceiros
-              naturais de um futuro viável.
+          <article class="sobre__card" tabindex="0">
+            <span class="sobre__card-icone" aria-hidden="true">🌾</span>
+            <h3 class="sobre__card-titulo">Produtividade com responsabilidade</h3>
+            <p class="sobre__card-texto">
+              Sustentável não quer dizer produzir menos. Propriedades com manejo agroecológico
+              frequentemente alcançam produção igual ou melhor que o convencional no longo prazo,
+              e com custo menor. Cuidar da natureza e ser eficiente não são opostos — são parceiros.
             </p>
           </article>
 
@@ -177,38 +189,69 @@
 
 
     <!-- ============================================================
-         SEÇÃO ASSISTENTE — O coração interativo do projeto
+         ASSISTENTE — o coração interativo do projeto
          ============================================================ -->
-    <section class="assistant" id="assistente" aria-labelledby="assistant-title">
+    <section class="assistente" id="assistente" aria-labelledby="assistente-titulo">
       <div class="container">
 
-        <div class="section-header">
-          <span class="section-tag">Assistente Inteligente</span>
-          <h2 class="section-title" id="assistant-title">Seu Guia de Plantio Personalizado</h2>
-          <p class="section-subtitle">
-            Informe os dados da sua propriedade e receba recomendações específicas para a sua realidade.
+        <div class="secao-cabecalho">
+          <span class="secao-tag">Ferramenta interativa</span>
+          <h2 class="secao-titulo" id="assistente-titulo">Seu guia de plantio personalizado</h2>
+          <p class="secao-subtitulo">
+            Preencha os dados abaixo e receba recomendações específicas pra sua realidade.
           </p>
         </div>
 
-        <div class="assistant__wrapper">
+        <div class="assistente__wrapper">
 
-          <!-- Painel do Formulário -->
-          <div class="assistant__form-panel">
+          <!-- Painel esquerdo: formulário -->
+          <div class="assistente__painel-form">
 
-            <h3 class="assistant__form-title">
-              <span aria-hidden="true">📋</span>
-              Dados da Propriedade
+            <h3 class="assistente__form-titulo">
+              <span aria-hidden="true">📋</span> Dados da propriedade
             </h3>
 
-            <form class="assistant__form" id="assistantForm" novalidate>
+            <!--
+              FORMULÁRIO PRINCIPAL
+              novalidate porque a validação é feita pelo JS, com mensagens em português
+            -->
+            <form id="formAssistente" novalidate aria-label="Formulário de recomendação agrícola">
 
-              <!-- Campo: Região -->
-              <div class="form__group">
-                <label class="form__label" for="selectRegion">
-                  Região do Brasil
+              <!-- Campo 1: Nome do produtor (personaliza o resultado) -->
+              <div class="form__grupo">
+                <label class="form__label" for="inputNome">
+                  Nome do produtor
+                  <span class="form__opcional">(opcional)</span>
+                </label>
+                <input
+                  type="text"
+                  id="inputNome"
+                  name="produtor"
+                  class="form__input"
+                  placeholder="Ex: João Silva"
+                  maxlength="50"
+                  autocomplete="given-name"
+                  aria-describedby="inputNome-dica"
+                />
+                <small class="form__dica" id="inputNome-dica">
+                  Seu nome aparece na recomendação personalizada.
+                </small>
+              </div>
+
+              <!-- Campo 2: Região -->
+              <div class="form__grupo">
+                <label class="form__label" for="selectRegiao">
+                  Região do Brasil <span class="form__obrigatorio" aria-label="campo obrigatório">*</span>
                 </label>
                 <div class="form__select-wrapper">
-                  <select class="form__select" id="selectRegion" required aria-required="true">
+                  <select
+                    id="selectRegiao"
+                    name="regiao"
+                    class="form__select"
+                    required
+                    aria-required="true"
+                    aria-describedby="selectRegiao-erro"
+                  >
                     <option value="">Selecione a região...</option>
                     <option value="Sul">🌲 Sul</option>
                     <option value="Sudeste">🏙️ Sudeste</option>
@@ -216,17 +259,25 @@
                     <option value="Nordeste">☀️ Nordeste</option>
                     <option value="Centro-Oeste">🌵 Centro-Oeste</option>
                   </select>
-                  <span class="form__select-arrow" aria-hidden="true">▾</span>
+                  <span class="form__seta-select" aria-hidden="true">▾</span>
                 </div>
+                <span class="form__erro" id="selectRegiao-erro" role="alert" aria-live="polite"></span>
               </div>
 
-              <!-- Campo: Solo -->
-              <div class="form__group">
-                <label class="form__label" for="selectSoil">
-                  Tipo de Solo
+              <!-- Campo 3: Tipo de solo -->
+              <div class="form__grupo">
+                <label class="form__label" for="selectSolo">
+                  Tipo de solo <span class="form__obrigatorio" aria-label="campo obrigatório">*</span>
                 </label>
                 <div class="form__select-wrapper">
-                  <select class="form__select" id="selectSoil" required aria-required="true">
+                  <select
+                    id="selectSolo"
+                    name="solo"
+                    class="form__select"
+                    required
+                    aria-required="true"
+                    aria-describedby="selectSolo-erro"
+                  >
                     <option value="">Selecione o tipo de solo...</option>
                     <option value="arenoso">🏜️ Arenoso</option>
                     <option value="argiloso">🧱 Argiloso</option>
@@ -234,17 +285,25 @@
                     <option value="misto">🟤 Misto (Franco)</option>
                     <option value="calcario">⛰️ Calcário</option>
                   </select>
-                  <span class="form__select-arrow" aria-hidden="true">▾</span>
+                  <span class="form__seta-select" aria-hidden="true">▾</span>
                 </div>
+                <span class="form__erro" id="selectSolo-erro" role="alert" aria-live="polite"></span>
               </div>
 
-              <!-- Campo: Cultura -->
-              <div class="form__group">
-                <label class="form__label" for="selectCulture">
-                  Cultura Desejada
+              <!-- Campo 4: Cultura desejada -->
+              <div class="form__grupo">
+                <label class="form__label" for="selectCultura">
+                  Cultura desejada <span class="form__obrigatorio" aria-label="campo obrigatório">*</span>
                 </label>
                 <div class="form__select-wrapper">
-                  <select class="form__select" id="selectCulture" required aria-required="true">
+                  <select
+                    id="selectCultura"
+                    name="cultura"
+                    class="form__select"
+                    required
+                    aria-required="true"
+                    aria-describedby="selectCultura-erro"
+                  >
                     <option value="">Selecione a cultura...</option>
                     <option value="milho">🌽 Milho</option>
                     <option value="soja">🫘 Soja</option>
@@ -254,41 +313,47 @@
                     <option value="feijao">🫛 Feijão</option>
                     <option value="arroz">🌾 Arroz</option>
                   </select>
-                  <span class="form__select-arrow" aria-hidden="true">▾</span>
+                  <span class="form__seta-select" aria-hidden="true">▾</span>
                 </div>
+                <span class="form__erro" id="selectCultura-erro" role="alert" aria-live="polite"></span>
               </div>
 
-              <!-- Mensagem de erro de validação -->
-              <div class="form__error" id="formError" role="alert" aria-live="polite"></div>
+              <!-- Erro geral do formulário -->
+              <div class="form__erro-geral" id="erroGeral" role="alert" aria-live="assertive"></div>
 
-              <!-- Botão de análise -->
-              <button type="submit" class="btn btn--primary btn--full" id="analyzeBtn">
-                <span class="btn__text">Analisar e Recomendar</span>
-                <span class="btn__icon" aria-hidden="true">🔍</span>
+              <!-- Botão de envio -->
+              <button type="submit" class="btn btn--primario btn--cheio" id="btnAnalisar">
+                <span class="btn__texto">Analisar e recomendar</span>
+                <span class="btn__seta" aria-hidden="true">🔍</span>
               </button>
 
             </form>
           </div>
-          <!-- Fim do Painel do Formulário -->
+          <!-- fim painel formulário -->
 
 
-          <!-- Painel de Resultados -->
-          <div class="assistant__results" id="resultsPanel" aria-live="polite" aria-label="Resultados da análise">
+          <!-- Painel direito: resultado -->
+          <div
+            class="assistente__resultados"
+            id="painelResultados"
+            aria-live="polite"
+            aria-label="Resultado da análise"
+          >
 
-            <!-- Estado inicial (placeholder) -->
-            <div class="results__placeholder" id="resultsPlaceholder">
-              <div class="results__placeholder-icon" aria-hidden="true">🌱</div>
+            <!-- Estado inicial vazio -->
+            <div class="resultado__placeholder" id="placeholder">
+              <div class="resultado__placeholder-icone" aria-hidden="true">🌱</div>
               <p>
                 Preencha o formulário ao lado e clique em
-                <strong>Analisar</strong> para receber suas recomendações personalizadas.
+                <strong>Analisar</strong> para ver suas recomendações personalizadas.
               </p>
             </div>
 
-            <!-- Conteúdo dos resultados (preenchido via JavaScript) -->
-            <div class="results__content" id="resultsContent"></div>
+            <!-- Onde o JS injeta o conteúdo real -->
+            <div class="resultado__conteudo" id="conteudoResultado"></div>
 
           </div>
-          <!-- Fim do Painel de Resultados -->
+          <!-- fim painel resultado -->
 
         </div>
       </div>
@@ -296,121 +361,106 @@
 
 
     <!-- ============================================================
-         SEÇÃO TÉCNICAS — Conteúdo educativo
+         TÉCNICAS — conteúdo educativo com :target pra detalhes
          ============================================================ -->
-    <section class="techniques" id="tecnicas" aria-labelledby="techniques-title">
+    <section class="tecnicas" id="tecnicas" aria-labelledby="tecnicas-titulo">
       <div class="container">
 
-        <div class="section-header">
-          <span class="section-tag">Aprenda</span>
-          <h2 class="section-title" id="techniques-title">Técnicas Sustentáveis Essenciais</h2>
-          <p class="section-subtitle">
-            Práticas comprovadas que preservam o ambiente e aumentam a eficiência produtiva no longo prazo.
+        <div class="secao-cabecalho">
+          <span class="secao-tag">Aprenda</span>
+          <h2 class="secao-titulo" id="tecnicas-titulo">Técnicas sustentáveis essenciais</h2>
+          <p class="secao-subtitulo">
+            Clique em qualquer técnica pra ver mais detalhes. Práticas comprovadas que preservam
+            o ambiente e aumentam a eficiência ao longo do tempo.
           </p>
         </div>
 
-        <div class="techniques__grid">
+        <div class="tecnicas__grade">
 
-          <article class="technique__card">
-            <div class="technique__card-header">
-              <span class="technique__icon" aria-hidden="true">🔄</span>
-              <h3 class="technique__title">Rotação de Culturas</h3>
+          <!-- cada card tem um link que aponta pra um painel de detalhes via :target -->
+
+          <article class="tecnica__card" tabindex="0">
+            <div class="tecnica__card-topo">
+              <span class="tecnica__icone" aria-hidden="true">🔄</span>
+              <h3 class="tecnica__titulo">Rotação de culturas</h3>
             </div>
-            <p class="technique__text">
-              Plantar culturas diferentes em sequência no mesmo espaço é uma das técnicas mais poderosas
-              da agricultura sustentável. Cada planta retira e devolve nutrientes de forma distinta —
-              ao alternar, você mantém o solo equilibrado, reduz pragas e doenças de ciclo fechado, e
-              diminui drasticamente a necessidade de fertilizantes e agrotóxicos ao longo dos anos.
+            <p class="tecnica__texto">
+              Alternar culturas diferentes no mesmo espaço mantém o solo equilibrado,
+              reduz pragas e diminui a necessidade de fertilizantes ao longo dos ciclos.
             </p>
-            <div class="technique__tip">
-              <span class="technique__tip-icon" aria-hidden="true">💡</span>
-              <span>Clássico eficiente: Milho → Soja → Feijão → Milho</span>
-            </div>
+            <a href="#detalhe-rotacao" class="tecnica__link-detalhe" aria-label="Ver detalhes sobre rotação de culturas">
+              Ver detalhes <span aria-hidden="true">→</span>
+            </a>
           </article>
 
-          <article class="technique__card">
-            <div class="technique__card-header">
-              <span class="technique__icon" aria-hidden="true">🌿</span>
-              <h3 class="technique__title">Agroecologia</h3>
+          <article class="tecnica__card" tabindex="0">
+            <div class="tecnica__card-topo">
+              <span class="tecnica__icone" aria-hidden="true">🌿</span>
+              <h3 class="tecnica__titulo">Agroecologia</h3>
             </div>
-            <p class="technique__text">
-              A agroecologia vai além de uma técnica isolada — é uma filosofia completa de produção.
-              Ela integra ciência moderna, práticas tradicionais e ecologia para criar sistemas que
-              trabalham com a natureza, não contra ela. Diversidade de espécies, consórcio de culturas
-              e preservação da fauna local são pilares dessa abordagem transformadora.
+            <p class="tecnica__texto">
+              Uma filosofia completa que integra ciência, ecologia e tradição pra criar sistemas
+              agrícolas que trabalham com a natureza, e não contra ela.
             </p>
-            <div class="technique__tip">
-              <span class="technique__tip-icon" aria-hidden="true">💡</span>
-              <span>Quintais agroflorestais são um exemplo vivo dessa prática</span>
-            </div>
+            <a href="#detalhe-agroecologia" class="tecnica__link-detalhe" aria-label="Ver detalhes sobre agroecologia">
+              Ver detalhes <span aria-hidden="true">→</span>
+            </a>
           </article>
 
-          <article class="technique__card">
-            <div class="technique__card-header">
-              <span class="technique__icon" aria-hidden="true">💧</span>
-              <h3 class="technique__title">Irrigação por Gotejamento</h3>
+          <article class="tecnica__card" tabindex="0">
+            <div class="tecnica__card-topo">
+              <span class="tecnica__icone" aria-hidden="true">💧</span>
+              <h3 class="tecnica__titulo">Irrigação por gotejamento</h3>
             </div>
-            <p class="technique__text">
-              Este sistema entrega água diretamente às raízes das plantas, gota a gota, evitando
-              perdas por evaporação e escoamento superficial. Comparado à irrigação por aspersão
-              convencional, pode economizar até 50% de água — um diferencial fundamental em regiões
-              de seca intensa ou em períodos de escassez hídrica cada vez mais frequentes.
+            <p class="tecnica__texto">
+              Entrega água direto na raiz da planta, gota a gota. Pode economizar até 50% de
+              água comparado à aspersão convencional — essencial em épocas de seca.
             </p>
-            <div class="technique__tip">
-              <span class="technique__tip-icon" aria-hidden="true">💡</span>
-              <span>Ideal para tomate, alface, morango e hortaliças em geral</span>
-            </div>
+            <a href="#detalhe-gotejamento" class="tecnica__link-detalhe" aria-label="Ver detalhes sobre irrigação por gotejamento">
+              Ver detalhes <span aria-hidden="true">→</span>
+            </a>
           </article>
 
-          <article class="technique__card">
-            <div class="technique__card-header">
-              <span class="technique__icon" aria-hidden="true">☔</span>
-              <h3 class="technique__title">Captação de Água da Chuva</h3>
+          <article class="tecnica__card" tabindex="0">
+            <div class="tecnica__card-topo">
+              <span class="tecnica__icone" aria-hidden="true">☔</span>
+              <h3 class="tecnica__titulo">Captação de água da chuva</h3>
             </div>
-            <p class="technique__text">
-              Cisternas e sistemas de captação pluvial transformam a chuva — muitas vezes desperdiçada
-              — num recurso valioso para irrigação e uso doméstico. No Nordeste semiárido, essa
-              tecnologia simples já mudou a realidade de milhares de famílias rurais, garantindo
-              água suficiente mesmo nos períodos de estiagem mais rigorosos do ano.
+            <p class="tecnica__texto">
+              Cisternas e sistemas de captação transformam a chuva num recurso valioso. No
+              Nordeste semiárido, essa tecnologia simples já mudou a vida de milhares de famílias.
             </p>
-            <div class="technique__tip">
-              <span class="technique__tip-icon" aria-hidden="true">💡</span>
-              <span>1 mm de chuva = 1 litro por m² de telhado captado</span>
-            </div>
+            <a href="#detalhe-captacao" class="tecnica__link-detalhe" aria-label="Ver detalhes sobre captação de chuva">
+              Ver detalhes <span aria-hidden="true">→</span>
+            </a>
           </article>
 
-          <article class="technique__card">
-            <div class="technique__card-header">
-              <span class="technique__icon" aria-hidden="true">🍂</span>
-              <h3 class="technique__title">Compostagem</h3>
+          <article class="tecnica__card" tabindex="0">
+            <div class="tecnica__card-topo">
+              <span class="tecnica__icone" aria-hidden="true">🍂</span>
+              <h3 class="tecnica__titulo">Compostagem</h3>
             </div>
-            <p class="technique__text">
-              Transformar resíduos orgânicos — restos de cozinha, podas e folhas secas — em adubo
-              rico e natural é uma das formas mais eficientes de fechar o ciclo de nutrientes dentro
-              da própria propriedade. A compostagem reduz custos, diminui o lixo e alimenta o solo
-              com microrganismos benéficos que nenhum produto sintético consegue replicar com fidelidade.
+            <p class="tecnica__texto">
+              Transforma resíduos orgânicos em adubo rico e natural, fechando o ciclo de
+              nutrientes na própria propriedade e reduzindo o lixo gerado.
             </p>
-            <div class="technique__tip">
-              <span class="technique__tip-icon" aria-hidden="true">💡</span>
-              <span>Proporção ideal: 1 parte verde (úmido) para 3 partes seco</span>
-            </div>
+            <a href="#detalhe-compostagem" class="tecnica__link-detalhe" aria-label="Ver detalhes sobre compostagem">
+              Ver detalhes <span aria-hidden="true">→</span>
+            </a>
           </article>
 
-          <article class="technique__card">
-            <div class="technique__card-header">
-              <span class="technique__icon" aria-hidden="true">🌱</span>
-              <h3 class="technique__title">Adubação Verde</h3>
+          <article class="tecnica__card" tabindex="0">
+            <div class="tecnica__card-topo">
+              <span class="tecnica__icone" aria-hidden="true">🌱</span>
+              <h3 class="tecnica__titulo">Adubação verde</h3>
             </div>
-            <p class="technique__text">
-              Consiste em cultivar espécies específicas — como crotalária, feijão-de-porco ou
-              nabo forrageiro — com a intenção de incorporá-las ao solo ainda verdes. Essas plantas
-              adicionam matéria orgânica, fixam nitrogênio do ar, rompem camadas compactadas com as
-              raízes profundas e suprimem plantas invasoras de forma completamente natural e econômica.
+            <p class="tecnica__texto">
+              Cultivar espécies específicas pra incorporar ao solo verde adiciona matéria orgânica,
+              fixa nitrogênio do ar e suprime plantas invasoras de forma natural.
             </p>
-            <div class="technique__tip">
-              <span class="technique__tip-icon" aria-hidden="true">💡</span>
-              <span>Crotalária: excelente controladora natural de nematoides</span>
-            </div>
+            <a href="#detalhe-adubacao" class="tecnica__link-detalhe" aria-label="Ver detalhes sobre adubação verde">
+              Ver detalhes <span aria-hidden="true">→</span>
+            </a>
           </article>
 
         </div>
@@ -421,51 +471,198 @@
 
 
   <!-- ============================================================
+       PAINÉIS DE DETALHE — controlados pelo :target do CSS
+       Ficam fora do main pra funcionar como overlay em cima de tudo
+       ============================================================ -->
+
+  <!-- Painel: Rotação de culturas -->
+  <div class="detalhe-painel" id="detalhe-rotacao" role="dialog" aria-modal="true" aria-label="Detalhes: Rotação de culturas">
+    <div class="detalhe-painel__caixa">
+      <a href="#tecnicas" class="detalhe-painel__fechar" aria-label="Fechar painel de detalhes">✕ Fechar</a>
+      <h2 class="detalhe-painel__titulo">🔄 Rotação de culturas</h2>
+      <p class="detalhe-painel__intro">
+        Plantar culturas diferentes em sequência no mesmo espaço é uma das técnicas mais poderosas
+        da agricultura sustentável. Cada planta retira e devolve nutrientes de forma distinta.
+      </p>
+      <ul class="detalhe-painel__lista">
+        <li>Alterna culturas com necessidades nutricionais diferentes — o solo descansa</li>
+        <li>Reduz acúmulo de pragas e doenças que dependem de um hospedeiro específico</li>
+        <li>Sequência clássica e eficiente: <strong>Milho → Soja → Feijão → Milho</strong></li>
+        <li>Leguminosas (soja, feijão) fixam nitrogênio e beneficiam a cultura seguinte</li>
+        <li>Diminui necessidade de fertilizantes sintéticos ao longo dos ciclos</li>
+      </ul>
+      <div class="detalhe-painel__dica">
+        💡 <strong>Dica prática:</strong> Em pequenas hortas, alterne alface com cenoura ou couve
+        com rabanete para ter os mesmos benefícios em escala menor.
+      </div>
+    </div>
+  </div>
+
+  <!-- Painel: Agroecologia -->
+  <div class="detalhe-painel" id="detalhe-agroecologia" role="dialog" aria-modal="true" aria-label="Detalhes: Agroecologia">
+    <div class="detalhe-painel__caixa">
+      <a href="#tecnicas" class="detalhe-painel__fechar" aria-label="Fechar painel de detalhes">✕ Fechar</a>
+      <h2 class="detalhe-painel__titulo">🌿 Agroecologia</h2>
+      <p class="detalhe-painel__intro">
+        Mais que uma técnica isolada, a agroecologia é uma ciência que combina ecologia, agronomia
+        e saberes tradicionais para criar sistemas produtivos em harmonia com o ambiente.
+      </p>
+      <ul class="detalhe-painel__lista">
+        <li>Diversidade de espécies no mesmo espaço cria equilíbrio ecológico natural</li>
+        <li>Consórcio de culturas: plantas diferentes crescem juntas e se beneficiam</li>
+        <li>Preservação da fauna local: insetos polinizadores e predadores naturais de pragas</li>
+        <li>Quintais agroflorestais são um exemplo vivo — árvores, arbustos e hortaliças convivem</li>
+        <li>Reduz drasticamente a dependência de insumos externos comprados</li>
+      </ul>
+      <div class="detalhe-painel__dica">
+        💡 <strong>Exemplo real:</strong> No Nordeste brasileiro, famílias com quintais agroecológicos
+        produziram mais de 30 tipos diferentes de alimentos no mesmo terreno pequeno.
+      </div>
+    </div>
+  </div>
+
+  <!-- Painel: Gotejamento -->
+  <div class="detalhe-painel" id="detalhe-gotejamento" role="dialog" aria-modal="true" aria-label="Detalhes: Gotejamento">
+    <div class="detalhe-painel__caixa">
+      <a href="#tecnicas" class="detalhe-painel__fechar" aria-label="Fechar painel de detalhes">✕ Fechar</a>
+      <h2 class="detalhe-painel__titulo">💧 Irrigação por gotejamento</h2>
+      <p class="detalhe-painel__intro">
+        Sistema que entrega água diretamente às raízes da planta, gota a gota. Evita perdas
+        por evaporação e elimina o risco de molhar a folhagem, que causa doenças fúngicas.
+      </p>
+      <ul class="detalhe-painel__lista">
+        <li>Economia de até 50% de água em relação à aspersão convencional</li>
+        <li>Reduz aparecimento de fungos — folhagem permanece seca</li>
+        <li>Ideal pra tomate, alface, morango, pimentão e hortaliças em geral</li>
+        <li>Pode ser combinado com fertirrigação (adubação pela água)</li>
+        <li>Sistemas simples e baratos estão disponíveis pra pequenos produtores</li>
+      </ul>
+      <div class="detalhe-painel__dica">
+        💡 <strong>Faça em casa:</strong> Garrafa PET com furos pequenos enterrada ao lado da planta
+        funciona como um gotejador caseiro simples e eficaz.
+      </div>
+    </div>
+  </div>
+
+  <!-- Painel: Captação -->
+  <div class="detalhe-painel" id="detalhe-captacao" role="dialog" aria-modal="true" aria-label="Detalhes: Captação de água">
+    <div class="detalhe-painel__caixa">
+      <a href="#tecnicas" class="detalhe-painel__fechar" aria-label="Fechar painel de detalhes">✕ Fechar</a>
+      <h2 class="detalhe-painel__titulo">☔ Captação de água da chuva</h2>
+      <p class="detalhe-painel__intro">
+        Cisternas e calhas captam a água que cai no telhado e a guardam pra uso na irrigação
+        e em casa. Tecnologia simples que muda radicalmente a relação com a seca.
+      </p>
+      <ul class="detalhe-painel__lista">
+        <li>1 mm de chuva = 1 litro por metro quadrado de telhado captado</li>
+        <li>Cisternas de 16 mil litros sustentam uma família por até 8 meses de seca</li>
+        <li>Reduz erosão do solo — a chuva não bate diretamente no chão</li>
+        <li>No Nordeste, o programa P1MC já construiu mais de 600 mil cisternas</li>
+        <li>Pode ser integrada a sistemas de irrigação por gotejamento</li>
+      </ul>
+      <div class="detalhe-painel__dica">
+        💡 <strong>Cálculo rápido:</strong> Um telhado de 50m² captura 50 litros a cada 1 mm de chuva.
+        Uma chuva de 20mm enche 1.000 litros de reservatório.
+      </div>
+    </div>
+  </div>
+
+  <!-- Painel: Compostagem -->
+  <div class="detalhe-painel" id="detalhe-compostagem" role="dialog" aria-modal="true" aria-label="Detalhes: Compostagem">
+    <div class="detalhe-painel__caixa">
+      <a href="#tecnicas" class="detalhe-painel__fechar" aria-label="Fechar painel de detalhes">✕ Fechar</a>
+      <h2 class="detalhe-painel__titulo">🍂 Compostagem</h2>
+      <p class="detalhe-painel__intro">
+        Transformar resíduos orgânicos em adubo é uma das formas mais eficientes de fechar o
+        ciclo de nutrientes dentro da própria propriedade, sem precisar comprar nada fora.
+      </p>
+      <ul class="detalhe-painel__lista">
+        <li>Proporção ideal: 1 parte úmida (restos de cozinha) pra 3 partes secas (palha, folhas)</li>
+        <li>Temperatura interna pode chegar a 60°C, eliminando sementes de plantas invasoras</li>
+        <li>Composto pronto tem 3 a 6 meses de processo em condições ideais</li>
+        <li>Minhocário (minhocas californianas) acelera o processo e gera húmus de alta qualidade</li>
+        <li>Reduz o volume de lixo orgânico em até 40% em residências comuns</li>
+      </ul>
+      <div class="detalhe-painel__dica">
+        💡 <strong>Sinal de que está certo:</strong> Composto bom cheira a terra molhada de floresta,
+        não tem mal cheiro. Mau cheiro indica excesso de úmido — adicione mais material seco.
+      </div>
+    </div>
+  </div>
+
+  <!-- Painel: Adubação verde -->
+  <div class="detalhe-painel" id="detalhe-adubacao" role="dialog" aria-modal="true" aria-label="Detalhes: Adubação verde">
+    <div class="detalhe-painel__caixa">
+      <a href="#tecnicas" class="detalhe-painel__fechar" aria-label="Fechar painel de detalhes">✕ Fechar</a>
+      <h2 class="detalhe-painel__titulo">🌱 Adubação verde</h2>
+      <p class="detalhe-painel__intro">
+        Plantar espécies específicas com a intenção de incorporá-las ao solo ainda verdes.
+        Essas plantas funcionam como um "fertilizante vivo" que o solo produz sozinho.
+      </p>
+      <ul class="detalhe-painel__lista">
+        <li>Crotalária: excelente controladora natural de nematoides do solo</li>
+        <li>Feijão-de-porco: raízes profundas que rompem camadas compactadas</li>
+        <li>Nabo forrageiro: absorve fósforo em profundidade e traz pra camada superficial</li>
+        <li>Aveia preta (inverno): produz palha em abundância pra cobertura morta</li>
+        <li>Leguminosas fixam de 100 a 300 kg de nitrogênio por hectare por safra</li>
+      </ul>
+      <div class="detalhe-painel__dica">
+        💡 <strong>Quando incorporar:</strong> Manejar (cortar) quando a planta tiver de 10 a 30%
+        de florescimento — ela tem mais biomassa e ainda é fácil de incorporar ao solo.
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
        RODAPÉ
        ============================================================ -->
-  <footer class="footer" role="contentinfo">
+  <footer class="rodape" role="contentinfo">
     <div class="container">
 
-      <div class="footer__content">
+      <div class="rodape__conteudo">
 
-        <div class="footer__brand">
-          <div class="footer__logo">
-            <span class="footer__logo-icon" aria-hidden="true">🌿</span>
-            <span class="footer__logo-text">AgroGuide Inteligente</span>
+        <!-- Coluna 1: identidade -->
+        <div class="rodape__marca">
+          <div class="rodape__logo">
+            <span aria-hidden="true">🌿</span>
+            <span>AgroGuide Inteligente</span>
           </div>
-          <p class="footer__tagline">
+          <p class="rodape__tagline">
             Tecnologia a serviço da terra e das pessoas. Cultivando um futuro mais consciente.
           </p>
         </div>
 
-        <nav class="footer__links" aria-label="Links de navegação do rodapé">
-          <h4 class="footer__links-title">Navegação</h4>
-          <ul class="footer__links-list" role="list">
-            <li><a href="#inicio"    class="footer__link">Início</a></li>
-            <li><a href="#sobre"     class="footer__link">Sobre</a></li>
-            <li><a href="#assistente" class="footer__link">Assistente</a></li>
-            <li><a href="#tecnicas"  class="footer__link">Técnicas</a></li>
+        <!-- Coluna 2: navegação -->
+        <nav class="rodape__nav" aria-label="Links do rodapé">
+          <h4 class="rodape__nav-titulo">Navegação</h4>
+          <ul role="list">
+            <li><a href="#inicio"      class="rodape__link">Início</a></li>
+            <li><a href="#sobre"       class="rodape__link">Sobre</a></li>
+            <li><a href="#assistente"  class="rodape__link">Assistente</a></li>
+            <li><a href="#tecnicas"    class="rodape__link">Técnicas</a></li>
           </ul>
         </nav>
 
-        <div class="footer__info">
-          <h4 class="footer__links-title">Projeto</h4>
-          <p class="footer__info-text">Criado para o Concurso de Programação</p>
-          <p class="footer__info-text">Tema: Agricultura Sustentável</p>
-          <p class="footer__info-text footer__tech-badge">HTML · CSS · JavaScript Puro</p>
+        <!-- Coluna 3: sobre o projeto -->
+        <div class="rodape__info">
+          <h4 class="rodape__nav-titulo">Projeto</h4>
+          <p class="rodape__info-texto">Concurso Agrinho 2026</p>
+          <p class="rodape__info-texto">Tema: Agro forte, futuro sustentável</p>
+          <p class="rodape__info-texto rodape__badge">HTML · CSS · JavaScript puro</p>
         </div>
 
       </div>
 
-      <div class="footer__bottom">
-        <p>© 2026 AgroGuide Inteligente. Feito com <span aria-label="amor">💚</span> e código limpo.</p>
+      <div class="rodape__base">
+        <p>© 2026 AgroGuide Inteligente — Desenvolvido pra o Concurso Agrinho <span aria-label="com dedicação">💚</span></p>
       </div>
 
     </div>
   </footer>
 
 
-  <!-- Script principal (carregado ao final do body para performance) -->
+  <!-- Script carregado no final pra não bloquear o render da página -->
   <script src="js/script.js"></script>
 
 </body>
