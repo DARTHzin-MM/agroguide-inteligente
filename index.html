@@ -6,7 +6,7 @@
   <meta name="description" content="AgroGuide Inteligente — Orientação personalizada para cultivo sustentável. Recomendações por região, solo e cultura. Projeto Agrinho 2026." />
   <title>AgroGuide Inteligente — Cultive com Consciência</title>
 
-  <!-- Fontes do Google: Playfair Display pra títulos + Nunito pro corpo do texto -->
+  <!-- fontes do Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,19 +16,15 @@
 
 <body>
 
-  <!-- ============================================================
-       HEADER — fixo no topo, fica opaco ao rolar
-       ============================================================ -->
+  <!-- HEADER fixo no topo -->
   <header class="header" id="header">
     <nav class="nav container" aria-label="Navegação principal">
 
-      <!-- Logo com link pra home -->
       <a href="#inicio" class="nav__logo" aria-label="AgroGuide Inteligente — ir para o início">
         <span class="nav__logo-icone" aria-hidden="true">🌿</span>
         <span class="nav__logo-nome">AgroGuide</span>
       </a>
 
-      <!-- Links de navegação — escondidos em mobile, aparece pelo JS -->
       <ul class="nav__links" id="navLinks" role="list">
         <li><a href="#inicio"     class="nav__link">Início</a></li>
         <li><a href="#sobre"      class="nav__link">Sobre</a></li>
@@ -36,14 +32,11 @@
         <li><a href="#tecnicas"   class="nav__link">Técnicas</a></li>
       </ul>
 
-      <!-- Botões de controle do header -->
       <div class="nav__controles">
-        <!-- Alterna entre tema escuro e claro -->
         <button class="btn-tema" id="btnTema" aria-label="Alternar para tema claro">
           <span id="icone-tema" aria-hidden="true">🌙</span>
         </button>
 
-        <!-- Botão hambúrguer só aparece em mobile -->
         <button
           class="nav__mobile-btn"
           id="btnMobile"
@@ -63,23 +56,18 @@
 
   <main id="conteudo-principal">
 
-    <!-- ============================================================
-         HERO — primeira coisa que o usuário vê
-         ============================================================ -->
+    <!-- HERO -->
     <section class="hero" id="inicio" aria-labelledby="hero-titulo">
 
-      <!-- Padrão de fundo decorativo (só visual, sem semântica) -->
       <div class="hero__fundo-grade" aria-hidden="true"></div>
       <div class="hero__fundo-brilho" aria-hidden="true"></div>
 
       <div class="container hero__conteudo">
 
-        <!-- Tag de tema do concurso -->
         <div class="hero__tag" role="note">
           🌱 Agro forte, futuro sustentável
         </div>
 
-        <!-- Título principal — h1 só aparece uma vez por página -->
         <h1 class="hero__titulo" id="hero-titulo">
           Plante com <em>inteligência</em>,<br />
           colha com <span class="hero__destaque">consciência</span>
@@ -90,7 +78,6 @@
           O sistema gera recomendações sustentáveis personalizadas pra você.
         </p>
 
-        <!-- CTAs do hero -->
         <div class="hero__acoes">
           <a href="#assistente" class="btn btn--primario">
             <span>Usar o assistente</span>
@@ -99,7 +86,6 @@
           <a href="#sobre" class="btn btn--secundario">Saiba mais</a>
         </div>
 
-        <!-- Números rápidos do sistema -->
         <div class="hero__stats" aria-label="O que o sistema oferece">
           <div class="hero__stat">
             <span class="hero__stat-num" aria-label="7 culturas">7</span>
@@ -117,7 +103,6 @@
 
       </div>
 
-      <!-- Indicador de scroll — oculto em mobile via CSS -->
       <div class="hero__scroll" aria-hidden="true">
         <span>role para ver mais</span>
         <div class="hero__seta-baixo">↓</div>
@@ -125,9 +110,7 @@
     </section>
 
 
-    <!-- ============================================================
-         SOBRE — explica por que agricultura sustentável importa
-         ============================================================ -->
+    <!-- SOBRE -->
     <section class="sobre" id="sobre" aria-labelledby="sobre-titulo">
       <div class="container">
 
@@ -188,9 +171,7 @@
     </section>
 
 
-    <!-- ============================================================
-         ASSISTENTE — o coração interativo do projeto
-         ============================================================ -->
+    <!-- ASSISTENTE -->
     <section class="assistente" id="assistente" aria-labelledby="assistente-titulo">
       <div class="container">
 
@@ -204,20 +185,16 @@
 
         <div class="assistente__wrapper">
 
-          <!-- Painel esquerdo: formulário -->
+          <!-- formulário -->
           <div class="assistente__painel-form">
 
             <h3 class="assistente__form-titulo">
               <span aria-hidden="true">📋</span> Dados da propriedade
             </h3>
 
-            <!--
-              FORMULÁRIO PRINCIPAL
-              novalidate porque a validação é feita pelo JS, com mensagens em português
-            -->
             <form id="formAssistente" novalidate aria-label="Formulário de recomendação agrícola">
 
-              <!-- Campo 1: Nome do produtor (personaliza o resultado) -->
+              <!-- nome (opcional) -->
               <div class="form__grupo">
                 <label class="form__label" for="inputNome">
                   Nome do produtor
@@ -238,7 +215,7 @@
                 </small>
               </div>
 
-              <!-- Campo 2: Região -->
+              <!-- região -->
               <div class="form__grupo">
                 <label class="form__label" for="selectRegiao">
                   Região do Brasil <span class="form__obrigatorio" aria-label="campo obrigatório">*</span>
@@ -264,7 +241,7 @@
                 <span class="form__erro" id="selectRegiao-erro" role="alert" aria-live="polite"></span>
               </div>
 
-              <!-- Campo 3: Tipo de solo -->
+              <!-- tipo de solo -->
               <div class="form__grupo">
                 <label class="form__label" for="selectSolo">
                   Tipo de solo <span class="form__obrigatorio" aria-label="campo obrigatório">*</span>
@@ -290,7 +267,7 @@
                 <span class="form__erro" id="selectSolo-erro" role="alert" aria-live="polite"></span>
               </div>
 
-              <!-- Campo 4: Cultura desejada -->
+              <!-- cultura -->
               <div class="form__grupo">
                 <label class="form__label" for="selectCultura">
                   Cultura desejada <span class="form__obrigatorio" aria-label="campo obrigatório">*</span>
@@ -318,10 +295,8 @@
                 <span class="form__erro" id="selectCultura-erro" role="alert" aria-live="polite"></span>
               </div>
 
-              <!-- Erro geral do formulário -->
               <div class="form__erro-geral" id="erroGeral" role="alert" aria-live="assertive"></div>
 
-              <!-- Botão de envio -->
               <button type="submit" class="btn btn--primario btn--cheio" id="btnAnalisar">
                 <span class="btn__texto">Analisar e recomendar</span>
                 <span class="btn__seta" aria-hidden="true">🔍</span>
@@ -329,10 +304,8 @@
 
             </form>
           </div>
-          <!-- fim painel formulário -->
 
-
-          <!-- Painel direito: resultado -->
+          <!-- resultado -->
           <div
             class="assistente__resultados"
             id="painelResultados"
@@ -340,7 +313,6 @@
             aria-label="Resultado da análise"
           >
 
-            <!-- Estado inicial vazio -->
             <div class="resultado__placeholder" id="placeholder">
               <div class="resultado__placeholder-icone" aria-hidden="true">🌱</div>
               <p>
@@ -349,20 +321,16 @@
               </p>
             </div>
 
-            <!-- Onde o JS injeta o conteúdo real -->
             <div class="resultado__conteudo" id="conteudoResultado"></div>
 
           </div>
-          <!-- fim painel resultado -->
 
         </div>
       </div>
     </section>
 
 
-    <!-- ============================================================
-         TÉCNICAS — conteúdo educativo com :target pra detalhes
-         ============================================================ -->
+    <!-- TÉCNICAS -->
     <section class="tecnicas" id="tecnicas" aria-labelledby="tecnicas-titulo">
       <div class="container">
 
@@ -376,8 +344,6 @@
         </div>
 
         <div class="tecnicas__grade">
-
-          <!-- cada card tem um link que aponta pra um painel de detalhes via :target -->
 
           <article class="tecnica__card" tabindex="0">
             <div class="tecnica__card-topo">
@@ -470,12 +436,8 @@
   </main>
 
 
-  <!-- ============================================================
-       PAINÉIS DE DETALHE — controlados pelo :target do CSS
-       Ficam fora do main pra funcionar como overlay em cima de tudo
-       ============================================================ -->
+  <!-- MODAIS DE TÉCNICAS — controlados pelo :target do CSS -->
 
-  <!-- Painel: Rotação de culturas -->
   <div class="detalhe-painel" id="detalhe-rotacao" role="dialog" aria-modal="true" aria-label="Detalhes: Rotação de culturas">
     <div class="detalhe-painel__caixa">
       <a href="#tecnicas" class="detalhe-painel__fechar" aria-label="Fechar painel de detalhes">✕ Fechar</a>
@@ -498,7 +460,6 @@
     </div>
   </div>
 
-  <!-- Painel: Agroecologia -->
   <div class="detalhe-painel" id="detalhe-agroecologia" role="dialog" aria-modal="true" aria-label="Detalhes: Agroecologia">
     <div class="detalhe-painel__caixa">
       <a href="#tecnicas" class="detalhe-painel__fechar" aria-label="Fechar painel de detalhes">✕ Fechar</a>
@@ -521,7 +482,6 @@
     </div>
   </div>
 
-  <!-- Painel: Gotejamento -->
   <div class="detalhe-painel" id="detalhe-gotejamento" role="dialog" aria-modal="true" aria-label="Detalhes: Gotejamento">
     <div class="detalhe-painel__caixa">
       <a href="#tecnicas" class="detalhe-painel__fechar" aria-label="Fechar painel de detalhes">✕ Fechar</a>
@@ -534,7 +494,7 @@
         <li>Economia de até 50% de água em relação à aspersão convencional</li>
         <li>Reduz aparecimento de fungos — folhagem permanece seca</li>
         <li>Ideal pra tomate, alface, morango, pimentão e hortaliças em geral</li>
-        <li>Pode ser combinado com fertirrigação (adubação pela água)</li>
+        <li>Pode ser combinado com adubação pela própria água de irrigação</li>
         <li>Sistemas simples e baratos estão disponíveis pra pequenos produtores</li>
       </ul>
       <div class="detalhe-painel__dica">
@@ -544,7 +504,6 @@
     </div>
   </div>
 
-  <!-- Painel: Captação -->
   <div class="detalhe-painel" id="detalhe-captacao" role="dialog" aria-modal="true" aria-label="Detalhes: Captação de água">
     <div class="detalhe-painel__caixa">
       <a href="#tecnicas" class="detalhe-painel__fechar" aria-label="Fechar painel de detalhes">✕ Fechar</a>
@@ -555,9 +514,9 @@
       </p>
       <ul class="detalhe-painel__lista">
         <li>1 mm de chuva = 1 litro por metro quadrado de telhado captado</li>
-        <li>Cisternas de 16 mil litros sustentam uma família por até 8 meses de seca</li>
+        <li>Cisternas de 16 mil litros sustentam uma família por meses de seca</li>
         <li>Reduz erosão do solo — a chuva não bate diretamente no chão</li>
-        <li>No Nordeste, o programa P1MC já construiu mais de 600 mil cisternas</li>
+        <li>No Nordeste, o programa P1MC construiu centenas de milhares de cisternas</li>
         <li>Pode ser integrada a sistemas de irrigação por gotejamento</li>
       </ul>
       <div class="detalhe-painel__dica">
@@ -567,7 +526,6 @@
     </div>
   </div>
 
-  <!-- Painel: Compostagem -->
   <div class="detalhe-painel" id="detalhe-compostagem" role="dialog" aria-modal="true" aria-label="Detalhes: Compostagem">
     <div class="detalhe-painel__caixa">
       <a href="#tecnicas" class="detalhe-painel__fechar" aria-label="Fechar painel de detalhes">✕ Fechar</a>
@@ -578,9 +536,9 @@
       </p>
       <ul class="detalhe-painel__lista">
         <li>Proporção ideal: 1 parte úmida (restos de cozinha) pra 3 partes secas (palha, folhas)</li>
-        <li>Temperatura interna pode chegar a 60°C, eliminando sementes de plantas invasoras</li>
-        <li>Composto pronto tem 3 a 6 meses de processo em condições ideais</li>
-        <li>Minhocário (minhocas californianas) acelera o processo e gera húmus de alta qualidade</li>
+        <li>A temperatura interna alta elimina sementes de plantas invasoras naturalmente</li>
+        <li>Composto pronto leva de 3 a 6 meses em condições ideais</li>
+        <li>Minhocário com minhocas californianas acelera o processo e gera húmus de qualidade</li>
         <li>Reduz o volume de lixo orgânico em até 40% em residências comuns</li>
       </ul>
       <div class="detalhe-painel__dica">
@@ -590,39 +548,35 @@
     </div>
   </div>
 
-  <!-- Painel: Adubação verde -->
   <div class="detalhe-painel" id="detalhe-adubacao" role="dialog" aria-modal="true" aria-label="Detalhes: Adubação verde">
     <div class="detalhe-painel__caixa">
       <a href="#tecnicas" class="detalhe-painel__fechar" aria-label="Fechar painel de detalhes">✕ Fechar</a>
       <h2 class="detalhe-painel__titulo">🌱 Adubação verde</h2>
       <p class="detalhe-painel__intro">
         Plantar espécies específicas com a intenção de incorporá-las ao solo ainda verdes.
-        Essas plantas funcionam como um "fertilizante vivo" que o solo produz sozinho.
+        Essas plantas funcionam como um fertilizante natural que o solo produz sozinho.
       </p>
       <ul class="detalhe-painel__lista">
-        <li>Crotalária: excelente controladora natural de nematoides do solo</li>
+        <li>Crotalária: boa controladora natural de nematoides do solo</li>
         <li>Feijão-de-porco: raízes profundas que rompem camadas compactadas</li>
         <li>Nabo forrageiro: absorve fósforo em profundidade e traz pra camada superficial</li>
-        <li>Aveia preta (inverno): produz palha em abundância pra cobertura morta</li>
-        <li>Leguminosas fixam de 100 a 300 kg de nitrogênio por hectare por safra</li>
+        <li>Aveia preta (inverno): produz muita palha pra cobertura morta</li>
+        <li>Leguminosas fixam nitrogênio do ar e entregam pro solo</li>
       </ul>
       <div class="detalhe-painel__dica">
-        💡 <strong>Quando incorporar:</strong> Manejar (cortar) quando a planta tiver de 10 a 30%
-        de florescimento — ela tem mais biomassa e ainda é fácil de incorporar ao solo.
+        💡 <strong>Quando incorporar:</strong> Cortar a planta quando estiver começando a florir —
+        ela tem mais biomassa e ainda é fácil de incorporar ao solo.
       </div>
     </div>
   </div>
 
 
-  <!-- ============================================================
-       RODAPÉ
-       ============================================================ -->
+  <!-- RODAPÉ -->
   <footer class="rodape" role="contentinfo">
     <div class="container">
 
       <div class="rodape__conteudo">
 
-        <!-- Coluna 1: identidade -->
         <div class="rodape__marca">
           <div class="rodape__logo">
             <span aria-hidden="true">🌿</span>
@@ -633,7 +587,6 @@
           </p>
         </div>
 
-        <!-- Coluna 2: navegação -->
         <nav class="rodape__nav" aria-label="Links do rodapé">
           <h4 class="rodape__nav-titulo">Navegação</h4>
           <ul role="list">
@@ -644,7 +597,6 @@
           </ul>
         </nav>
 
-        <!-- Coluna 3: sobre o projeto -->
         <div class="rodape__info">
           <h4 class="rodape__nav-titulo">Projeto</h4>
           <p class="rodape__info-texto">Concurso Agrinho 2026</p>
@@ -654,6 +606,18 @@
 
       </div>
 
+      <!-- seção de fontes — mostra de onde vieram as informações -->
+      <div style="border-top: 1px solid var(--borda); padding-top: 2rem; margin-bottom: 2rem;">
+        <h4 class="rodape__nav-titulo" style="margin-bottom: 1rem;">📚 Fontes das informações</h4>
+        <p style="font-size: 0.875rem; color: var(--texto-3); line-height: 1.8; max-width: 700px;">
+          As informações sobre culturas, solos e técnicas foram pesquisadas em:
+          <a href="https://www.embrapa.br" target="_blank" rel="noopener" class="rodape__link" style="color: var(--verde-claro);">Embrapa</a> ·
+          <a href="https://www.canaldoprodutor.com.br" target="_blank" rel="noopener" class="rodape__link" style="color: var(--verde-claro);">Canal do Produtor</a> ·
+          <a href="https://www.senar.org.br" target="_blank" rel="noopener" class="rodape__link" style="color: var(--verde-claro);">SENAR</a> ·
+          <a href="https://www.asabrasil.org.br" target="_blank" rel="noopener" class="rodape__link" style="color: var(--verde-claro);">ASA Brasil</a>
+        </p>
+      </div>
+
       <div class="rodape__base">
         <p>© 2026 AgroGuide Inteligente — Desenvolvido pra o Concurso Agrinho <span aria-label="com dedicação">💚</span></p>
       </div>
@@ -661,8 +625,6 @@
     </div>
   </footer>
 
-
-  <!-- Script carregado no final pra não bloquear o render da página -->
   <script src="js/script.js"></script>
 
 </body>

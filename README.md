@@ -1,47 +1,30 @@
 # 🌿 AgroGuide Inteligente
 
-Sistema interativo de orientação para cultivo sustentável desenvolvido com HTML, CSS e JavaScript.
+Site interativo de orientação pra cultivo sustentável, feito com HTML, CSS e JavaScript.
 
 ---
 
-## 📋 Sobre o Projeto
+## Sobre o projeto
 
-O **AgroGuide Inteligente** é um site criado para ajudar pessoas interessadas em agricultura sustentável. O usuário escolhe a região, o tipo de solo e a cultura desejada, e o sistema mostra recomendações personalizadas para melhorar o cultivo de forma mais sustentável e eficiente.
+O AgroGuide é um site que ajuda pessoas interessadas em agricultura sustentável. O usuário escolhe a região, o tipo de solo e a cultura que quer plantar, e o sistema mostra recomendações personalizadas.
 
-O projeto foi desenvolvido para o Concurso Agrinho com foco em:
-- interatividade
-- organização do código
-- responsividade
-- experiência do usuário
-
-Tudo foi feito utilizando apenas HTML, CSS e JavaScript puro.
+Fiz esse projeto pro Concurso Agrinho 2026 com foco em deixar o site bonito, responsivo e fácil de usar.
 
 ---
 
-## 🎯 Objetivo
+## O que usei
 
-- Incentivar práticas sustentáveis no campo
-- Mostrar como a tecnologia pode ajudar na agricultura
-- Criar uma experiência interativa e educativa
-- Desenvolver um projeto front-end completo e organizado
+- HTML5 pra estrutura
+- CSS3 pra visual e responsividade
+- JavaScript puro pra toda a lógica e interações
 
----
-
-## 🛠️ Tecnologias Utilizadas
-
-| Tecnologia | Função |
-|---|---|
-| HTML5 | Estrutura do site |
-| CSS3 | Estilização, layout e responsividade |
-| JavaScript | Interações e lógica do sistema |
-
-Sem frameworks ou bibliotecas JavaScript externas.
+Sem frameworks ou bibliotecas externas.
 
 ---
 
-## 📁 Estrutura do Projeto
+## Estrutura de pastas
 
-```bash
+```
 agroguide-inteligente/
 │
 ├── index.html
@@ -50,114 +33,48 @@ agroguide-inteligente/
 ├── css/
 │   └── style.css
 │
-├── js/
-│   └── script.js
-│
-├── assets/
-│   ├── img/
-│   └── icons/
+└── js/
+    └── script.js
 ```
 
 ---
 
-## 🚀 Como Usar
+## Como rodar
 
-### Abrir localmente
-
-1. Baixe ou clone o repositório
-2. Abra o arquivo `index.html` no navegador
-
-O projeto funciona sem precisar instalar nada.
+Só baixar o projeto e abrir o `index.html` no navegador. Não precisa instalar nada.
 
 ---
 
-## 🧩 Funcionalidades
+## O que o site faz
 
-- Sistema de recomendações personalizadas
-- Formulário interativo
-- Pontuação de sustentabilidade
-- Dicas de cultivo sustentável
-- Alertas de compatibilidade
-- Modo escuro e modo claro
-- Layout responsivo
-- Navegação adaptada para celular
-- Efeitos visuais e animações suaves
+- Formulário com região, tipo de solo e cultura desejada
+- Recomendações personalizadas com técnicas e dicas
+- Pontuação de sustentabilidade pra combinação escolhida
+- Alertas quando a combinação não é ideal
+- Modo escuro e claro
+- Funciona bem no celular também
 
 ---
 
-## 🧠 Como Funciona
+## De onde vieram as informações
 
-O sistema utiliza JavaScript para analisar:
-- a região escolhida
-- o tipo de solo
-- a cultura selecionada
+As informações sobre cada cultura, tipo de solo e região vieram de pesquisas que fiz em:
 
-Com base nessas informações, o site mostra:
-- técnicas recomendadas
-- dicas sustentáveis
-- possíveis cuidados
-- uma pontuação de sustentabilidade
-
-As informações ficam organizadas em objetos JavaScript para facilitar futuras melhorias e manter o código organizado.
+- **Embrapa** (embrapa.br) — principal fonte, tem fichas técnicas de todas as culturas
+- **Canal do Produtor** (canaldoprodutor.com.br) — dicas práticas de cultivo
+- **Agência SENAR** (senar.org.br) — informações sobre irrigação e manejo
+- **ASA Brasil** (asabrasil.org.br) — dados sobre cisternas e semiárido
+- **Wikipedia** — pra entender conceitos básicos de cada técnica
 
 ---
 
-## ✏️ Personalização
+## Ideias que tenho pra melhorar depois
 
-### Adicionar uma nova cultura
-
-No arquivo `script.js`, adicione uma nova cultura dentro do objeto principal:
-
-```javascript
-morango: {
-    nome: "Morango",
-    soloIdeal: "humoso",
-    regioes: ["Sul", "Sudeste"],
-    tecnica: "Plantio em canteiros elevados",
-    irrigacao: "Gotejamento",
-    sustentabilidade: 85
-}
-```
-
-Depois adicione a opção no HTML:
-
-```html
-<option value="morango">Morango</option>
-```
+- Adicionar mais culturas
+- Colocar um calendário de plantio por mês
+- Integrar com uma API de clima em tempo real
+- Opção de exportar as recomendações em PDF
 
 ---
 
-### Alterar as cores do site
-
-No arquivo `style.css`, altere as variáveis principais:
-
-```css
-:root {
-    --verde-principal: #2e7d32;
-    --verde-secundario: #4caf50;
-    --cor-fundo: #0f1720;
-}
-```
-
----
-
-## 🌱 Ideias para Melhorias Futuras
-
-- Calendário de plantio
-- Mais culturas agrícolas
-- Sistema de clima em tempo real
-- Exportar recomendações em PDF
-- Área educativa com dicas sobre sustentabilidade
-- Sistema de favoritos para salvar recomendações
-
----
-
-## 📄 Licença
-
-Projeto desenvolvido para fins educativos e para participação no Concurso Agrinho.
-
----
-
-Feito com dedicação, criatividade e muito aprendizado. 💚
-
-**AgroGuide Inteligente • 2026**
+Feito com dedicação pra o Agrinho 2026 💚

@@ -1,48 +1,55 @@
 /**
  * AgroGuide Inteligente — script.js
  *
- * Esse arquivo cuida de toda a lógica do site:
- *  - banco de dados das culturas, solos e regiões
- *  - cálculo da pontuação sustentável
- *  - motor de recomendação (cruza os dados)
- *  - geração do HTML de resultado no DOM
- *  - controles de UI: tema, menu mobile, scroll do header
- *  - animações ao entrar na viewport
+ * Aqui fica toda a lógica do site:
+ * - dados das culturas, solos e regiões
+ * - cálculo da pontuação de sustentabilidade
+ * - geração do resultado no HTML
+ * - controles de tema, menu e scroll
+ * - animações dos cards ao rolar a página
+ *
+ * Fontes que usei pra montar os dados:
+ * - Embrapa (embrapa.br)
+ * - Canal do Produtor (canaldoprodutor.com.br)
+ * - SENAR (senar.org.br)
+ * - ASA Brasil (asabrasil.org.br)
  */
 
 'use strict';
 
 
-/* ================================================================
-   BANCO DE DADOS
-   Objeto principal com todas as culturas disponíveis.
+/* ================================
+   BANCO DE DADOS DAS CULTURAS
    
-   Estrutura de cada cultura:
-     nome, icone, climas[], solos[], tecnica, irrigacao,
-     cicloDias, dicas[], rotacao[], pontuacaoBase, descricao
+   Cada cultura tem:
+   - climas: regiões onde cresce bem
+   - solos: tipos de solo ideais
+   - tecnica e irrigacao: o que recomendar
+   - dicas: 3 dicas sustentáveis
+   - pontuacaoBase: nota inicial de 0 a 100
    
-   Pra adicionar uma nova cultura: copia uma entrada e muda os dados.
-   ================================================================ */
+   Pra adicionar uma nova cultura,
+   é só copiar um bloco e mudar os dados.
+================================ */
 
 const CULTURAS = {
 
   milho: {
     nome: 'Milho',
     icone: '🌽',
-    // Climas onde o milho cresce bem — a Amazônia não entra porque a acidez do solo é um desafio
     climas: ['Sul', 'Sudeste', 'Centro-Oeste', 'Nordeste'],
     solos: ['humoso', 'misto', 'argiloso'],
     tecnica: 'Plantio direto com cobertura morta de palhada',
-    irrigacao: 'Aspersão na fase vegetativa · Gotejamento na fase reprodutiva (mais eficiente)',
+    irrigacao: 'Aspersão na fase de crescimento · Gotejamento na fase de formação dos grãos',
     cicloDias: '120 a 150',
     dicas: [
-      'Faça rotação com soja ou feijão no próximo ciclo — o milho consome muito nitrogênio, e as leguminosas devolvem esse nutriente pro solo naturalmente.',
-      'Não queime a palhada depois da colheita. Use ela como cobertura morta na entrelinha — retém umidade e reduz erosão nas chuvas fortes.',
-      'Consórcio com braquiária na entrelinha funciona muito bem: a gramínea protege o solo, adiciona matéria orgânica e ainda dificulta a entrada de invasoras.'
+      'Depois do milho, plante soja ou feijão. O milho consome muito nitrogênio do solo, e essas leguminosas devolvem esse nutriente naturalmente no próximo ciclo.',
+      'Não queime a palhada depois da colheita. Deixa ela no chão como cobertura — retém umidade e protege contra erosão nas chuvas.',
+      'Plantar braquiária nas entrelinhas do milho protege o solo, adiciona matéria orgânica e ainda dificulta o crescimento de plantas invasoras.'
     ],
     rotacao: ['soja', 'feijao'],
     pontuacaoBase: 72,
-    descricao: 'Cultura de grande demanda energética e hídrica. Com plantio direto e rotação adequada, o milho pode ser cultivado de forma altamente sustentável, especialmente no Centro-Sul do Brasil.'
+    descricao: 'O milho precisa de bastante água e nutrientes, mas com plantio direto e rotação correta ele pode ser cultivado de forma bem sustentável, especialmente no Centro-Sul do Brasil.'
   },
 
   soja: {
@@ -50,17 +57,17 @@ const CULTURAS = {
     icone: '🫘',
     climas: ['Sul', 'Sudeste', 'Centro-Oeste'],
     solos: ['humoso', 'misto', 'argiloso'],
-    tecnica: 'Plantio direto com inoculação de Bradyrhizobium japonicum',
-    irrigacao: 'Pivô central ou aspersão · Evitar excesso hídrico entre os estágios R1 e R6',
+    tecnica: 'Plantio direto com inoculação bacteriana nas sementes',
+    irrigacao: 'Aspersão ou pivô central · Evitar excesso de água na fase de formação das vagens',
     cicloDias: '100 a 135',
     dicas: [
-      'Inocule as sementes com Bradyrhizobium antes de plantar — essas bactérias fixam nitrogênio do ar e podem eliminar até 100% da necessidade de adubo nitrogenado. Economiza muito.',
-      'Depois da soja, plante milho ou sorgo. O solo fica enriquecido em nitrogênio e a cultura seguinte vai aproveitar direto.',
-      'Use cultivares com resistência ao percevejo-marrom — reduz inseticidas na fase reprodutiva e protege os polinizadores da área.'
+      'Antes de plantar, trate as sementes com inoculante (bactérias do tipo Bradyrhizobium). Elas fixam nitrogênio do ar direto na raiz e podem eliminar até 100% da necessidade de adubo nitrogenado.',
+      'Depois da soja, plante milho ou sorgo. O solo fica mais rico em nitrogênio e a próxima cultura vai aproveitar isso.',
+      'Prefira cultivares com resistência ao percevejo-marrom — você reduz o uso de inseticida e protege as abelhas e outros insetos da área.'
     ],
     rotacao: ['milho', 'arroz'],
     pontuacaoBase: 80,
-    descricao: 'Leguminosa que fixa nitrogênio atmosférico via simbiose bacteriana. Quando manejada com inoculante biológico, é uma das culturas com menor impacto em fertilizantes sintéticos.'
+    descricao: 'A soja tem uma vantagem enorme: ela consegue fixar o próprio nitrogênio pela simbiose com bactérias. Quando usada com inoculante biológico, é uma das culturas com menor necessidade de fertilizante sintético.'
   },
 
   alface: {
@@ -68,17 +75,17 @@ const CULTURAS = {
     icone: '🥬',
     climas: ['Sul', 'Sudeste'],
     solos: ['humoso', 'misto'],
-    tecnica: 'Canteiros elevados com cobertura de palha e compostagem incorporada',
-    irrigacao: 'Gotejamento subsuperficial ou micro-aspersão (nunca aspersão que molha a folha)',
+    tecnica: 'Canteiros elevados com palha na superfície e composto incorporado',
+    irrigacao: 'Gotejamento ou micro-aspersão — nunca molhar a folha direto',
     cicloDias: '40 a 65',
     dicas: [
-      'Alface sofre muito com calor acima de 28°C — em regiões quentes, use sombrite de 30% e prefira cultivares tipo "Crespa" ou "Americana", que resistem melhor ao florescimento precoce.',
-      'Composto maduro e húmus de minhoca fazem diferença enorme. A alface responde rápido à matéria orgânica de qualidade — colheita mais rápida e folhas mais firmes.',
-      'Consórcio com cenoura ou cebolinha aproveita melhor o espaço e cria confusão olfativa que afasta alguns insetos-praga. É agroecologia simples que funciona em qualquer quintal.'
+      'Alface sofre com calor acima de 28°C. Em regiões mais quentes, use sombrite e prefira cultivares tipo Crespa ou Americana, que resistem melhor ao calor.',
+      'Composto maduro e húmus de minhoca fazem muita diferença. A alface responde rápido à matéria orgânica de boa qualidade — você vê o resultado na velocidade de crescimento.',
+      'Plantar cenoura ou cebolinha junto com a alface aproveita melhor o espaço e confunde alguns insetos-praga. É uma prática simples de agroecologia que funciona bem em qualquer horta.'
     ],
     rotacao: ['feijao', 'milho'],
     pontuacaoBase: 88,
-    descricao: 'Hortaliça de ciclo curto, ideal pra pequenas propriedades, hortas urbanas e periurbanas. Com manejo simples e baixo custo, gera retorno rápido e frequente.'
+    descricao: 'A alface tem ciclo curto e é perfeita pra pequenas propriedades e hortas urbanas. Com manejo simples e baixo custo, dá retorno rápido e frequente.'
   },
 
   tomate: {
@@ -86,17 +93,17 @@ const CULTURAS = {
     icone: '🍅',
     climas: ['Sul', 'Sudeste', 'Centro-Oeste'],
     solos: ['humoso', 'misto'],
-    tecnica: 'Cultivo tutorado (estaqueado) com poda lateral e desbaste',
-    irrigacao: 'Gotejamento direto na zona radicular — obrigatório pra evitar doenças fúngicas',
+    tecnica: 'Cultivo com estacas de apoio, poda das brotações laterais e desbaste',
+    irrigacao: 'Gotejamento direto no solo, na raiz — nunca molhar as folhas',
     cicloDias: '90 a 130',
     dicas: [
-      'Deficiência de cálcio causa podridão apical (aquela mancha preta na base do fruto). Corrija com calcário e boro no preparo do solo — é mais barato prevenir do que perder metade da produção.',
-      'Nunca molhe a folhagem do tomate. O gotejamento no solo é obrigatório — folhas úmidas são caminho livre pra requeima e murcha-bacteriana.',
-      'Plante manjericão ou calêndula nas entrelinhas. Repelem moscas-brancas e afídeos naturalmente, sem precisar de inseticida. Bônus: o manjericão vai pra cozinha depois.'
+      'A mancha preta na base do fruto é falta de cálcio. Corrija com calcário e boro antes de plantar — é mais barato prevenir do que perder metade da produção depois.',
+      'Nunca molhe as folhas do tomate. A água nas folhas abre caminho pra fungos e bactérias. O gotejamento no solo é o jeito certo de irrigar.',
+      'Plantar manjericão ou calêndula perto do tomateiro afasta moscas-brancas e pulgões de forma natural. E o manjericão ainda vai pra cozinha depois!'
     ],
     rotacao: ['milho', 'feijao'],
     pontuacaoBase: 68,
-    descricao: 'Exige manejo técnico rigoroso, mas o retorno é alto. Com irrigação controlada e manejo integrado de pragas, o tomate pode ser produzido com impacto reduzido.'
+    descricao: 'O tomate exige cuidado técnico, mas o retorno é alto. Com irrigação controlada e controle integrado de pragas, dá pra produzir com muito menos impacto ambiental.'
   },
 
   mandioca: {
@@ -105,16 +112,16 @@ const CULTURAS = {
     climas: ['Norte', 'Nordeste', 'Centro-Oeste'],
     solos: ['arenoso', 'misto'],
     tecnica: 'Plantio em fileiras com cobertura morta — adapta bem a solos pobres',
-    irrigacao: 'Muito tolerante à seca · Captação de chuva quando disponível é suficiente',
+    irrigacao: 'Muito resistente à seca · Captação de chuva já é suficiente na maior parte do tempo',
     cicloDias: '270 a 540',
     dicas: [
-      'A mandioca aguenta solo pobre, mas responde muito bem a composto e esterco curtido. Com matéria orgânica, a raiz engrossa mais rápido e a produção pode dobrar.',
-      'Não queime as ramas depois da colheita — são ótimas pra cobertura morta ou pra jogar na composteira. É biomassa de graça.',
-      'Em terreno com inclinação, plante em curvas de nível. As raízes da mandioca são rasas e não seguram bem o solo sozinhas — em chuva forte, a erosão pode ser séria.'
+      'A mandioca aguenta solo pobre, mas responde bem a composto e esterco curtido. Com matéria orgânica, a raiz engrossa mais rápido e a produção pode dobrar.',
+      'Não queime as ramas depois da colheita — são ótimas pra cobertura morta ou pra compostagem. É biomassa gratuita que você estaria jogando fora.',
+      'Em terreno inclinado, plante em curvas de nível. As raízes da mandioca não seguram bem o solo sozinhas — em chuva forte, a erosão pode ser séria.'
     ],
     rotacao: ['feijao', 'milho'],
     pontuacaoBase: 85,
-    descricao: 'Cultura símbolo da resistência no semiárido brasileiro. Altamente adaptada à seca, de baixo custo e com alto valor nutricional. Base alimentar de milhões de famílias.'
+    descricao: 'A mandioca é a cultura mais resistente à seca do Brasil. Baixo custo, alto valor nutricional e adaptada às regiões mais difíceis — é a base alimentar de milhões de famílias.'
   },
 
   feijao: {
@@ -122,17 +129,17 @@ const CULTURAS = {
     icone: '🫛',
     climas: ['Sul', 'Sudeste', 'Nordeste', 'Centro-Oeste'],
     solos: ['humoso', 'misto', 'arenoso'],
-    tecnica: 'Plantio em sulcos com inoculação de Rhizobium — evitar solo compactado',
-    irrigacao: 'Aspersão moderada · Solo encharcado é inimigo — causa podridão radicular',
+    tecnica: 'Plantio em sulcos com inoculante nas sementes — solo bem drenado é essencial',
+    irrigacao: 'Aspersão moderada · Encharcamento causa podridão na raiz',
     cicloDias: '60 a 90',
     dicas: [
-      'Inoculante de Rhizobium phaseoli nas sementes aumenta produção e elimina a necessidade de nitrogênio sintético. Custa pouco e faz diferença real.',
-      'O feijão deixa o solo rico pra quem vier depois. Use ele estrategicamente antes de culturas exigentes em nitrogênio, como milho ou alface.',
-      'Se o solo for pesado ou tiver histórico de encharcamento, plante em camalhões (leiras elevadas). A podridão radicular é a causa número um de perda no feijão.'
+      'Inoculante de bactérias (Rhizobium) nas sementes aumenta a produção e elimina a necessidade de adubo nitrogenado. Custa pouco e faz diferença real.',
+      'O feijão deixa o solo mais rico em nitrogênio pra quem plantar depois. Use ele antes de culturas exigentes como milho ou alface.',
+      'Se o solo já encharcou antes ou for muito pesado, plante em camalhões (leiras elevadas). A podridão da raiz é a principal causa de perda no feijão.'
     ],
     rotacao: ['milho', 'alface'],
     pontuacaoBase: 82,
-    descricao: 'Leguminosa fundamental da alimentação brasileira. Ciclo médio-curto, fixa nitrogênio e melhora a estrutura do solo — perfeito como cultura intermediária na rotação.'
+    descricao: 'O feijão é essencial na alimentação brasileira e ótimo pra rotação de culturas. Ciclo médio, fixa nitrogênio no solo e melhora a estrutura da terra pra quem vem depois.'
   },
 
   arroz: {
@@ -140,72 +147,75 @@ const CULTURAS = {
     icone: '🌾',
     climas: ['Norte', 'Nordeste', 'Centro-Oeste', 'Sul'],
     solos: ['argiloso', 'humoso'],
-    tecnica: 'Sistema de Intensificação do Arroz (SRI) — menos água, mais espaçamento',
-    irrigacao: 'Irrigação intermitente (molha-seca) · Reduz consumo hídrico em até 30%',
+    tecnica: 'Sistema de Intensificação do Arroz (SRI) — menos sementes, mais espaço, menos água',
+    irrigacao: 'Irrigação alternada (molha e deixa secar) — economiza até 30% de água',
     cicloDias: '100 a 150',
     dicas: [
-      'O sistema SRI planta menos sementes, com espaçamento maior e usa irrigação intermitente. Resultado: até 20% a mais de produção usando muito menos água. Vale a pena aprender.',
-      'O encharcamento constante libera metano — um gás de efeito estufa bem mais potente que o CO2. A irrigação intermitente (molha e seca alternados) reduz essas emissões em até 50%.',
-      'Incorpore a palhada ao solo depois da colheita. É fonte gratuita de silício e matéria orgânica — o arroz precisa muito de silício pra resistir a doenças fúngicas.'
+      'O sistema SRI planta menos sementes com mais espaço entre elas e usa irrigação alternada. O resultado é até 20% a mais de produção usando bem menos água.',
+      'Deixar o solo secar entre uma irrigação e outra reduz a emissão de metano pelo solo alagado — e metano é um gás de efeito estufa bem mais forte que o CO2.',
+      'Incorpore a palha ao solo depois da colheita. É fonte gratuita de matéria orgânica e silício, que o arroz precisa pra resistir a fungos e doenças.'
     ],
     rotacao: ['soja', 'milho'],
     pontuacaoBase: 70,
-    descricao: 'Cereal base da dieta de mais de metade da população mundial. O sistema SRI representa uma revolução silenciosa em eficiência hídrica nessa cultura.'
+    descricao: 'O arroz alimenta mais da metade da população mundial. O sistema SRI é uma revolução silenciosa: menos água, menos semente e mais produção ao mesmo tempo.'
   }
 };
 
 
-/* Dados dos tipos de solo */
+/* ================================
+   DADOS DOS TIPOS DE SOLO
+   Fonte: Embrapa Solos (embrapa.br)
+================================ */
 const SOLOS = {
 
   arenoso: {
     nome: 'Arenoso',
     icone: '🏜️',
     caracteristicas: [
-      'Alta permeabilidade — água passa rápido e vai embora',
-      'Baixa retenção de nutrientes (são carregados com a água)',
-      'Aquece rápido, boa aeração, fácil de trabalhar'
+      'Drena muito rápido — a água passa e vai embora fácil',
+      'Perde nutrientes junto com a água',
+      'Aquece rápido, fácil de trabalhar'
     ],
-    cuidados: 'Adicione matéria orgânica regularmente (composto, esterco curtido) pra aumentar a retenção de água e nutrientes. Prefira irrigação frequente em volume menor — uma irrigação longa desperdiça mais do que 3 curtas.',
-    mod: -5, // modificador de pontuação
-    alerta: 'Solo arenoso perde nutrientes e água com facilidade. A incorporação contínua de matéria orgânica é fundamental — sem ela, qualquer cultura vai ter rendimento baixo.'
+    cuidados: 'Adicione composto e esterco curtido regularmente pra segurar mais água e nutrientes. Regue com mais frequência em menos quantidade — uma rega longa desperdiça mais do que várias curtas.',
+    mod: -5,
+    alerta: 'Solo arenoso perde nutrientes e água com facilidade. Sem matéria orgânica, qualquer cultura vai ter rendimento baixo.'
   },
 
   argiloso: {
     nome: 'Argiloso',
     icone: '🧱',
     caracteristicas: [
-      'Alta retenção de água e nutrientes',
-      'Compacta quando úmido — dificulta raízes e drenagem',
-      'Lenta drenagem, risco de encharcamento em chuvas'
+      'Segura bem água e nutrientes',
+      'Compacta quando úmido — dificulta raízes',
+      'Drena devagar, risco de encharcar'
     ],
-    cuidados: 'Nunca trafegue com máquinas pesadas quando úmido — compacta o solo e demora anos pra recuperar. Adicione areia grossa e composto orgânico pra melhorar a estrutura e a drenagem.',
+    cuidados: 'Não passe máquinas pesadas quando o solo estiver molhado — compacta e leva anos pra recuperar. Misture areia grossa e composto pra melhorar a drenagem.',
     mod: 5,
-    alerta: 'Solo argiloso pode compactar e encharcar em chuvas intensas. Se o terreno for plano, considere um sistema de drenagem antes de plantar.'
+    alerta: 'Solo argiloso pode encharcar em chuvas fortes. Se o terreno for plano, pense em drenagem antes de plantar.'
   },
 
   humoso: {
     nome: 'Humoso',
     icone: '🌱',
     caracteristicas: [
-      'Rico em matéria orgânica e vida microbiana',
-      'Excelente retenção de umidade e nutrientes',
-      'Estrutura leve, friável — raízes crescem bem'
+      'Rico em matéria orgânica e micróbios',
+      'Segura bem umidade e nutrientes',
+      'Estrutura leve, raízes crescem bem'
     ],
-    cuidados: 'Mantenha o nível de matéria orgânica com adubações regulares. Nunca deixe o solo exposto ao sol — o calor oxida o húmus rapidamente. Cubra sempre com palha ou plantas de cobertura.',
+    cuidados: 'Mantenha sempre com adubação orgânica. Nunca deixe o solo descoberto ao sol — o calor destrói o húmus. Cubra sempre com palha ou plante cobertura.',
     mod: 10,
-    alerta: null // sem alerta pra esse solo, é o ideal
+    alerta: null
   },
 
   misto: {
     nome: 'Misto (Franco)',
     icone: '🟤',
     caracteristicas: [
-      'Equilíbrio entre areia, argila e silte',
-      'Boa drenagem com retenção adequada de umidade',
-      'Versátil — funciona bem com a maioria das culturas'
+      'Equilíbrio de areia, argila e silte',
+      'Drena bem sem perder toda a umidade',
+      'Funciona pra quase todas as culturas'
     ],
-    cuidados: 'Solo franco é o ideal pra agricultura. Mantenha a matéria orgânica em níveis altos com compostagem regular. Use rotação de culturas pra preservar a fertilidade no longo prazo.',
+    cuidados: 'Solo franco é o ideal. Mantenha com compostagem regular e rotação de culturas pra preservar a fertilidade no longo prazo.',
     mod: 8,
     alerta: null
   },
@@ -214,67 +224,70 @@ const SOLOS = {
     nome: 'Calcário',
     icone: '⛰️',
     caracteristicas: [
-      'pH elevado (alcalino) — pode bloquear micronutrientes',
-      'Baixa acidez: ferro, manganês e zinco ficam indisponíveis',
-      'Boa estrutura física, mas pH precisa de correção'
+      'pH alto (alcalino) — bloqueia alguns nutrientes',
+      'Ferro, manganês e zinco ficam indisponíveis pro solo alcalino',
+      'Boa estrutura física, mas precisa de correção de pH'
     ],
-    cuidados: 'Faça análise de pH antes de qualquer coisa. Solo calcário geralmente precisa de enxofre pra acidificar. Use adubos ácidos (sulfato de amônio) e muita matéria orgânica.',
+    cuidados: 'Faça análise de pH primeiro. Solo calcário geralmente precisa de enxofre pra acidificar. Use adubos ácidos e muita matéria orgânica.',
     mod: -3,
-    alerta: 'pH alcalino bloqueia ferro, manganês e zinco — as plantas ficam amareladas mesmo com adubo. Corrija o pH antes de plantar ou vai perder tempo e dinheiro.'
+    alerta: 'pH alcalino bloqueia ferro, manganês e zinco — as plantas ficam amareladas mesmo com adubo. Corrija o pH antes de plantar.'
   }
 };
 
 
-/* Dados das regiões */
+/* ================================
+   DADOS DAS REGIÕES
+   Fonte: IBGE, Embrapa regional
+================================ */
 const REGIOES = {
   'Sul': {
     nome: 'Sul',
-    clima: 'Subtropical — 4 estações definidas, invernos com frio, boa pluviosidade anual',
+    clima: 'Subtropical — 4 estações, invernos frios, boa chuva durante o ano',
     icone: '🌲',
     bonus: 8,
-    dica: 'O frio do inverno mata naturalmente muitos insetos e reduz pragas. Aproveite os meses frios pra descanso do solo com adubos verdes de inverno — aveia preta e trigo mourisco são ótimos.'
+    dica: 'O frio do inverno elimina naturalmente muitos insetos e reduz pragas. Aproveite pra descansar o solo com plantas de cobertura de inverno, como aveia-preta.'
   },
   'Sudeste': {
     nome: 'Sudeste',
-    clima: 'Tropical de altitude — estação seca e chuvosa bem definidas',
+    clima: 'Tropical de altitude — seca e chuva bem definidas',
     icone: '🏙️',
     bonus: 5,
-    dica: 'As estações seca e chuvosa são bastante previsíveis. Planeje o calendário agrícola em torno delas: plante no início das chuvas e colha antes da próxima seca prolongada.'
+    dica: 'As estações seca e chuvosa são previsíveis. Planeje o plantio pro início das chuvas e a colheita antes da próxima seca.'
   },
   'Norte': {
     nome: 'Norte',
-    clima: 'Equatorial — calor o ano todo, umidade alta, chuvas abundantes',
+    clima: 'Equatorial — calor e umidade o ano todo, muita chuva',
     icone: '🌳',
     bonus: 3,
-    dica: 'Umidade alta favorece doenças fúngicas. Prefira espaçamentos maiores pra circulação do ar e considere cultivares adaptadas ao sombreamento em consórcio com árvores nativas da região.'
+    dica: 'Umidade alta favorece fungos. Use espaçamentos maiores entre as plantas pra o ar circular melhor e considere consórcio com árvores nativas.'
   },
   'Nordeste': {
     nome: 'Nordeste',
-    clima: 'Semiárido a tropical — variações grandes, seca intensa no interior',
+    clima: 'Semiárido a tropical — seca intensa no interior',
     icone: '☀️',
     bonus: 0,
-    dica: 'Invista em cisternas de captação de chuva e use cobertura morta (mulching) pra reter umidade no solo o máximo possível. Técnicas de agroecologia têm transformado o semiárido em região produtiva.'
+    dica: 'Invista em cisternas de captação de chuva e use cobertura morta no solo pra reter umidade. Técnicas de agroecologia têm transformado o semiárido em região produtiva.'
   },
   'Centro-Oeste': {
     nome: 'Centro-Oeste',
-    clima: 'Tropical — seca longa (5 a 6 meses), chuvas concentradas no verão',
+    clima: 'Tropical — seca longa (5 a 6 meses), chuvas no verão',
     icone: '🌵',
     bonus: 6,
-    dica: 'O solo do Cerrado é naturalmente ácido. Faça análise e corrija o pH com calcário antes de plantar. E preserve as matas de galeria ao redor dos córregos — elas garantem a água do lençol freático.'
+    dica: 'O solo do Cerrado é ácido por natureza. Faça análise e corrija o pH com calcário antes de plantar. Preserve as matas ao redor dos córregos — elas garantem a água do solo.'
   }
 };
 
 
-/* ================================================================
-   CÁLCULO DA PONTUAÇÃO SUSTENTÁVEL
-
-   A nota final vai de 0 a 100 e é composta por:
+/* ================================
+   CÁLCULO DA PONTUAÇÃO
+   
+   A nota vai de 0 a 100 e leva em conta:
    - pontuação base da cultura
-   - bônus/penalidade do tipo de solo
+   - modificador do tipo de solo
    - bônus da região
-   - bônus de compatibilidade (solo ideal pra essa cultura +8)
-   - bônus de compatibilidade (região ideal pra essa cultura +7)
-   ================================================================ */
+   - bônus extra se o solo for ideal pra essa cultura
+   - bônus extra se a região for ideal pra essa cultura
+================================ */
 function calcularPontuacao(culturaNome, soloNome, regiaoNome) {
   var c = CULTURAS[culturaNome];
   var s = SOLOS[soloNome];
@@ -282,31 +295,27 @@ function calcularPontuacao(culturaNome, soloNome, regiaoNome) {
 
   var pontos = c.pontuacaoBase + s.mod + r.bonus;
 
-  // bônus se o solo escolhido for ideal pra essa cultura
   if (c.solos.includes(soloNome)) {
     pontos += 8;
   }
 
-  // bônus se a região for ideal pra essa cultura
   if (c.climas.includes(regiaoNome)) {
     pontos += 7;
   }
 
-  // garante que fica entre 0 e 100
   return Math.min(100, Math.max(0, Math.round(pontos)));
 }
 
 
-/* Retorna classe CSS e texto de badge de acordo com a pontuação */
 function classificarPontuacao(pts) {
-  if (pts >= 85) return { classe: 'pontuacao--excelente', badge: '🏆 Excelente',    msgClasse: 'resultado__msg--positiva',  texto: '🎉 Ótima escolha! Essa combinação é muito favorável pra produção sustentável.' };
-  if (pts >= 70) return { classe: 'pontuacao--boa',       badge: '✅ Boa escolha',   msgClasse: 'resultado__msg--positiva',  texto: '👍 Boa seleção! Com as técnicas certas, sua produção vai ser eficiente e sustentável.' };
-  if (pts >= 55) return { classe: 'pontuacao--media',     badge: '⚠️ Moderado',      msgClasse: 'resultado__msg--neutra',    texto: '🤔 Combinação viável, mas vai exigir cuidados adicionais pra ser realmente sustentável.' };
-  return            { classe: 'pontuacao--baixa',     badge: '🔴 Difícil',       msgClasse: 'resultado__msg--negativa', texto: '⚠️ Essa combinação não é ideal. Considere ajustar a cultura ou investir na correção do solo.' };
+  if (pts >= 85) return { classe: 'pontuacao--excelente', badge: '🏆 Excelente',   msgClasse: 'resultado__msg--positiva',  texto: '🎉 Ótima escolha! Essa combinação é muito favorável pra produção sustentável.' };
+  if (pts >= 70) return { classe: 'pontuacao--boa',       badge: '✅ Boa escolha',  msgClasse: 'resultado__msg--positiva',  texto: '👍 Boa seleção! Com as técnicas certas, sua produção vai ser eficiente e sustentável.' };
+  if (pts >= 55) return { classe: 'pontuacao--media',     badge: '⚠️ Moderado',     msgClasse: 'resultado__msg--neutra',    texto: '🤔 Combinação viável, mas vai exigir cuidados adicionais.' };
+  return            { classe: 'pontuacao--baixa',     badge: '🔴 Difícil',      msgClasse: 'resultado__msg--negativa', texto: '⚠️ Essa combinação não é ideal. Considere ajustar a cultura ou melhorar o solo.' };
 }
 
 
-/* Gera lista de alertas baseados nas incompatibilidades */
+/* gera lista de alertas pra incompatibilidades */
 function gerarAlertas(culturaNome, soloNome, regiaoNome) {
   var alertas = [];
   var c = CULTURAS[culturaNome];
@@ -315,14 +324,14 @@ function gerarAlertas(culturaNome, soloNome, regiaoNome) {
   if (!c.solos.includes(soloNome)) {
     alertas.push(
       'O solo ' + s.nome + ' não é o ideal pra ' + c.nome + '. '
-      + 'Recomendamos investir na correção do solo com composto orgânico antes de plantar.'
+      + 'Vale a pena melhorar o solo com composto orgânico antes de plantar.'
     );
   }
 
   if (!c.climas.includes(regiaoNome)) {
     alertas.push(
       'A região ' + regiaoNome + ' traz desafios climáticos pra ' + c.nome + '. '
-      + 'Avalie cultivares adaptadas ao clima local antes de investir na cultura.'
+      + 'Pesquise cultivares adaptadas ao seu clima antes de investir.'
     );
   }
 
@@ -334,16 +343,11 @@ function gerarAlertas(culturaNome, soloNome, regiaoNome) {
 }
 
 
-/* ================================================================
-   GERAÇÃO DO HTML DE RESULTADO
-   
-   Toda a parte de montar e injetar o HTML no DOM fica aqui.
-   Separado da lógica de dados pra facilitar modificações futuras.
-   ================================================================ */
+/* ================================
+   GERAÇÃO DO RESULTADO NO HTML
+================================ */
 
-/* Monta o SVG do anel de pontuação */
 function gerarAnelPontuacao(pts, classe, badge) {
-  // circunferência = 2π × 30 (raio do círculo no SVG)
   var circ = 188.5;
   var offset = circ * (1 - pts / 100);
 
@@ -366,7 +370,6 @@ function gerarAnelPontuacao(pts, classe, badge) {
   `;
 }
 
-/* Transforma um array de strings em itens de lista HTML */
 function listaHtml(itens, icone) {
   return itens.map(function(item) {
     return `
@@ -378,31 +381,26 @@ function listaHtml(itens, icone) {
   }).join('');
 }
 
-/* Função principal: gera e injeta o HTML completo do resultado */
 function mostrarResultado(culturaNome, soloNome, regiaoNome, nomeProdutor) {
-  var c      = CULTURAS[culturaNome];
-  var s      = SOLOS[soloNome];
-  var r      = REGIOES[regiaoNome];
-  var pts    = calcularPontuacao(culturaNome, soloNome, regiaoNome);
-  var classi = classificarPontuacao(pts);
+  var c       = CULTURAS[culturaNome];
+  var s       = SOLOS[soloNome];
+  var r       = REGIOES[regiaoNome];
+  var pts     = calcularPontuacao(culturaNome, soloNome, regiaoNome);
+  var classi  = classificarPontuacao(pts);
   var alertas = gerarAlertas(culturaNome, soloNome, regiaoNome);
 
-  // Monta os nomes de cultura pra rotação
   var rotacaoNomes = c.rotacao
     .map(function(nome) { return CULTURAS[nome] ? CULTURAS[nome].icone + ' ' + CULTURAS[nome].nome : nome; })
     .join(' · ');
 
-  // Saudação personalizada com o nome do produtor (se informou)
   var saudacao = nomeProdutor.trim()
-    ? '<p class="resultado__saudacao">Olá, ' + nomeProdutor.trim() + '! Aqui estão suas recomendações personalizadas.</p>'
+    ? '<p class="resultado__saudacao">Olá, ' + nomeProdutor.trim() + '! Aqui estão suas recomendações.</p>'
     : '';
 
-  // Alertas — se não tiver nenhum, mostra mensagem positiva
   var alertasHtml = alertas.length > 0
     ? listaHtml(alertas, '⚠️')
-    : '<div class="resultado__item"><span class="resultado__item-icone">✅</span><span>Sem alertas! Essa é uma ótima combinação.</span></div>';
+    : '<div class="resultado__item"><span class="resultado__item-icone">✅</span><span>Sem alertas! Ótima combinação.</span></div>';
 
-  // Monta o HTML completo
   var html = `
     ${saudacao}
 
@@ -484,13 +482,11 @@ function mostrarResultado(culturaNome, soloNome, regiaoNome, nomeProdutor) {
     </div>
   `;
 
-  // Injeta o HTML no painel
   var conteudo = document.getElementById('conteudoResultado');
   if (conteudo) {
     conteudo.innerHTML = html;
   }
 
-  // Exibe o painel com animação
   var placeholder = document.getElementById('placeholder');
   var painel      = document.getElementById('painelResultados');
 
@@ -498,18 +494,13 @@ function mostrarResultado(culturaNome, soloNome, regiaoNome, nomeProdutor) {
   if (conteudo)    conteudo.classList.add('visivel');
   if (painel)      painel.classList.add('tem-resultado');
 
-  // Anima o anel SVG (precisa de requestAnimationFrame pra funcionar certo)
   requestAnimationFrame(function() {
-    var fill = document.querySelector('.pontuacao-widget__fill');
+    var fill = conteudo.querySelector('.pontuacao-widget__fill');
     if (!fill) return;
 
-    // guarda o valor final
     var offsetFinal = fill.style.strokeDashoffset;
-
-    // reseta pro início
     fill.style.strokeDashoffset = '188.5';
 
-    // no próximo frame, aplica o valor final — dispara a animação CSS
     requestAnimationFrame(function() {
       fill.style.strokeDashoffset = offsetFinal;
     });
@@ -517,9 +508,9 @@ function mostrarResultado(culturaNome, soloNome, regiaoNome, nomeProdutor) {
 }
 
 
-/* ================================================================
-   FORMULÁRIO — validação e processamento
-   ================================================================ */
+/* ================================
+   FORMULÁRIO — validação
+================================ */
 function inicializarFormulario() {
   var form        = document.getElementById('formAssistente');
   var btnAnalisar = document.getElementById('btnAnalisar');
@@ -527,17 +518,15 @@ function inicializarFormulario() {
   if (!form) return;
 
   form.addEventListener('submit', function(e) {
-    e.preventDefault(); // impede reload da página
+    e.preventDefault();
 
     var regiao  = document.getElementById('selectRegiao').value;
     var solo    = document.getElementById('selectSolo').value;
     var cultura = document.getElementById('selectCultura').value;
     var nome    = document.getElementById('inputNome').value;
 
-    // limpa erros anteriores
     limparErros();
 
-    // valida cada campo obrigatório
     var temErro = false;
 
     if (!regiao) {
@@ -556,7 +545,6 @@ function inicializarFormulario() {
     }
 
     if (temErro) {
-      // mostra erro geral e foca no primeiro campo com problema
       var erroGeral = document.getElementById('erroGeral');
       if (erroGeral) {
         erroGeral.textContent = 'Preencha todos os campos obrigatórios para continuar.';
@@ -565,25 +553,30 @@ function inicializarFormulario() {
       return;
     }
 
-    // ativa loading visual no botão
     btnAnalisar.classList.add('btn--carregando');
     btnAnalisar.disabled = true;
 
-    // delay de 600ms pra dar feedback de "processando"
     setTimeout(function() {
       mostrarResultado(cultura, solo, regiao, nome);
 
       btnAnalisar.classList.remove('btn--carregando');
       btnAnalisar.disabled = false;
 
-      // em mobile, rola suave pro resultado
       if (window.innerWidth <= 900) {
-        var painel = document.getElementById('painelResultados');
-        if (painel) {
-          painel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var conteudoResultado = document.getElementById('conteudoResultado');
+        if (conteudoResultado) {
+          conteudoResultado.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }
     }, 600);
+  });
+}
+
+function inicializarScrollModal() {
+  window.addEventListener('hashchange', function() {
+    var hashAtual = window.location.hash;
+    var modalAberto = hashAtual && document.querySelector(hashAtual + '.detalhe-painel');
+    document.body.style.overflow = modalAberto ? 'hidden' : '';
   });
 }
 
@@ -596,14 +589,11 @@ function mostrarErroCampo(id, mensagem) {
 }
 
 function limparErros() {
-  // limpa erros individuais
-  var erros = document.querySelectorAll('.form__erro');
-  erros.forEach(function(el) {
+  document.querySelectorAll('.form__erro').forEach(function(el) {
     el.textContent = '';
     el.classList.remove('visivel');
   });
 
-  // limpa erro geral
   var erroGeral = document.getElementById('erroGeral');
   if (erroGeral) {
     erroGeral.textContent = '';
@@ -612,16 +602,15 @@ function limparErros() {
 }
 
 
-/* ================================================================
+/* ================================
    TEMA ESCURO / CLARO
-   Salva a preferência no localStorage pra manter entre sessões
-   ================================================================ */
+   Salva a preferência no navegador
+================================ */
 function inicializarTema() {
-  var html    = document.documentElement;
-  var btn     = document.getElementById('btnTema');
-  var icone   = document.getElementById('icone-tema');
+  var html  = document.documentElement;
+  var btn   = document.getElementById('btnTema');
+  var icone = document.getElementById('icone-tema');
 
-  // lê o tema salvo, ou usa escuro como padrão
   var temaSalvo = localStorage.getItem('agroguide-tema') || 'dark';
   aplicarTema(temaSalvo);
 
@@ -647,9 +636,9 @@ function inicializarTema() {
 }
 
 
-/* ================================================================
-   HEADER — fica opaco quando rola a página
-   ================================================================ */
+/* ================================
+   HEADER — fica com fundo ao rolar
+================================ */
 function inicializarHeader() {
   var header = document.getElementById('header');
   if (!header) return;
@@ -670,19 +659,18 @@ function inicializarHeader() {
     });
   }, { passive: true });
 
-  // verifica posição inicial (caso a página já carregue com scroll)
   if (window.scrollY > 20) {
     header.classList.add('header--rolado');
   }
 }
 
 
-/* ================================================================
-   MENU MOBILE — hambúrguer
-   ================================================================ */
+/* ================================
+   MENU MOBILE
+================================ */
 function inicializarMenuMobile() {
-  var btn    = document.getElementById('btnMobile');
-  var links  = document.getElementById('navLinks');
+  var btn   = document.getElementById('btnMobile');
+  var links = document.getElementById('navLinks');
 
   if (!btn || !links) return;
 
@@ -693,14 +681,12 @@ function inicializarMenuMobile() {
     btn.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu de navegação');
   });
 
-  // fecha ao clicar em qualquer link
   links.querySelectorAll('.nav__link').forEach(function(link) {
     link.addEventListener('click', function() {
       fecharMenu();
     });
   });
 
-  // fecha ao clicar fora do menu
   document.addEventListener('click', function(e) {
     var foraDoMenu = !btn.contains(e.target) && !links.contains(e.target);
     if (foraDoMenu && links.classList.contains('aberto')) {
@@ -717,21 +703,25 @@ function inicializarMenuMobile() {
 }
 
 
-/* ================================================================
-   PAINÉIS :TARGET — fecha com a tecla ESC
-   
-   O CSS já cuida do show/hide via :target, mas o ESC é acessibilidade.
-   O :target é limpo redirecionando pro href="#tecnicas".
-   ================================================================ */
+/* ================================
+   MODAIS DE TÉCNICAS — fechar com ESC
+   O CSS já abre/fecha via :target,
+   mas o ESC é importante pra acessibilidade
+================================ */
 function inicializarPaineisTarget() {
   document.addEventListener('keydown', function(e) {
     if (e.key !== 'Escape') return;
-
-    // verifica se algum painel está aberto (tem um :target ativo)
-    var paineis = document.querySelectorAll('.detalhe-painel');
-    paineis.forEach(function(painel) {
+    document.querySelectorAll('.detalhe-painel').forEach(function(painel) {
       if (painel.id && window.location.hash === '#' + painel.id) {
-        // simula clique no link de fechar (vai pra #tecnicas e fecha o painel)
+        var fechar = painel.querySelector('.detalhe-painel__fechar');
+        if (fechar) fechar.click();
+      }
+    });
+  });
+
+  document.querySelectorAll('.detalhe-painel').forEach(function(painel) {
+    painel.addEventListener('click', function(e) {
+      if (e.target === painel) {
         var fechar = painel.querySelector('.detalhe-painel__fechar');
         if (fechar) fechar.click();
       }
@@ -740,10 +730,13 @@ function inicializarPaineisTarget() {
 }
 
 
-/* ================================================================
-   ANIMAÇÕES DE ENTRADA — Intersection Observer
-   Cards ganham a classe "animar-entrada" quando ficam visíveis
-   ================================================================ */
+/* ================================
+   ANIMAÇÕES DOS CARDS
+   Uso IntersectionObserver pra detectar
+   quando o card entra na tela e só então
+   adicionar a animação — é mais eficiente
+   do que ficar verificando no scroll
+================================ */
 function inicializarAnimacoes() {
   if (!('IntersectionObserver' in window)) return;
 
@@ -751,7 +744,7 @@ function inicializarAnimacoes() {
     entries.forEach(function(entry) {
       if (entry.isIntersecting) {
         entry.target.classList.add('animar-entrada');
-        observer.unobserve(entry.target); // não precisa ficar observando depois
+        observer.unobserve(entry.target);
       }
     });
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
@@ -762,16 +755,16 @@ function inicializarAnimacoes() {
 }
 
 
-/* ================================================================
-   NAVEGAÇÃO SUAVE — links de âncora
-   ================================================================ */
+/* ================================
+   NAVEGAÇÃO SUAVE
+================================ */
 function inicializarNavegacao() {
   document.querySelectorAll('a[href^="#"]').forEach(function(link) {
     link.addEventListener('click', function(e) {
       var href = link.getAttribute('href');
 
-      // não interfere nos links dos painéis :target (eles têm comportamento especial)
       if (href.startsWith('#detalhe-')) return;
+      if (link.classList.contains('detalhe-painel__fechar')) return;
 
       var destino = document.querySelector(href);
       if (destino) {
@@ -783,19 +776,25 @@ function inicializarNavegacao() {
 }
 
 
-/* ================================================================
-   INICIALIZAÇÃO — executa tudo quando o DOM tiver pronto
-   ================================================================ */
+/* ================================
+   INICIALIZAÇÃO
+   Roda tudo quando o HTML terminar
+   de carregar
+================================ */
 document.addEventListener('DOMContentLoaded', function() {
   inicializarTema();
   inicializarHeader();
   inicializarMenuMobile();
   inicializarFormulario();
+  inicializarScrollModal();
+  var hashInicial = window.location.hash;
+  if (hashInicial && document.querySelector(hashInicial + '.detalhe-painel')) {
+    document.body.style.overflow = 'hidden';
+  }
   inicializarPaineisTarget();
   inicializarAnimacoes();
   inicializarNavegacao();
 
-  // mensagem no console pra quem inspecionar o código
   console.log('%c🌿 AgroGuide Inteligente', 'color: #7bc67e; font-size: 15px; font-weight: bold;');
-  console.log('%cProjeto Agrinho 2026 · HTML, CSS e JavaScript puro', 'color: #9abf9c; font-size: 12px;');
+  console.log('%cProjeto Agrinho 2026', 'color: #9abf9c; font-size: 12px;');
 });
